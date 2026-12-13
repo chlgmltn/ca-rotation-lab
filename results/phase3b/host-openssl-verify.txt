@@ -1,0 +1,30 @@
+# host-side openssl verify matrix, 2026-12-13 16:49 KST, OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)
+
+$ openssl verify -x509_strict -purpose sslserver -verify_hostname service.rotation.test -CAfile pki/bundles/trust-old.pem -untrusted pki/old/intermediate/certs/ca.cert.pem pki/old/server/server.cert.pem
+pki/old/server/server.cert.pem: OK
+exit=0
+
+$ openssl verify -x509_strict -purpose sslserver -verify_hostname service.rotation.test -CAfile pki/bundles/trust-dual.pem -untrusted pki/old/intermediate/certs/ca.cert.pem pki/old/server/server.cert.pem
+pki/old/server/server.cert.pem: OK
+exit=0
+
+$ openssl verify -x509_strict -purpose sslserver -verify_hostname service.rotation.test -CAfile pki/bundles/trust-new.pem -untrusted pki/old/intermediate/certs/ca.cert.pem pki/old/server/server.cert.pem
+C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+error 20 at 1 depth lookup: unable to get local issuer certificate
+error pki/old/server/server.cert.pem: verification failed
+exit=2
+
+$ openssl verify -x509_strict -purpose sslserver -verify_hostname service.rotation.test -CAfile pki/bundles/trust-old.pem -untrusted pki/new/intermediate/certs/ca.cert.pem pki/new/server/server.cert.pem
+C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2), CN=CA Rotation Lab NEW Intermediate CA G2
+error 20 at 1 depth lookup: unable to get local issuer certificate
+error pki/new/server/server.cert.pem: verification failed
+exit=2
+
+$ openssl verify -x509_strict -purpose sslserver -verify_hostname service.rotation.test -CAfile pki/bundles/trust-dual.pem -untrusted pki/new/intermediate/certs/ca.cert.pem pki/new/server/server.cert.pem
+pki/new/server/server.cert.pem: OK
+exit=0
+
+$ openssl verify -x509_strict -purpose sslserver -verify_hostname service.rotation.test -CAfile pki/bundles/trust-new.pem -untrusted pki/new/intermediate/certs/ca.cert.pem pki/new/server/server.cert.pem
+pki/new/server/server.cert.pem: OK
+exit=0
+

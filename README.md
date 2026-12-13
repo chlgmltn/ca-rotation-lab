@@ -9,7 +9,7 @@ OpenSSL로 구축한 사설 PKI 위에서 **Root CA 교체(Rotation)** 중 발�
 - Phase 1: 프로젝트 초기화 + 사설 PKI 구축 ✅
 - Phase 2: Docker Compose HTTPS 테스트 환경 + 6조건 Baseline ✅ ([05](docs/05-docker-environment.md), [06](docs/06-baseline-results.md))
 - Phase 3A: 공통 측정 프레임워크 (상주 클라이언트, 요청마다 TLS 검증, 런타임 신뢰 상태 추적) ✅ ([10](docs/10-measurement-framework.md), [11](docs/11-phase3a-results.md), [12 증적 보존](docs/12-evidence-retention.md))
-- Phase 3B: E1/E2 비교 실험 (미착수)
+- Phase 3B: E1 Big Bang · E1′ 클라이언트 먼저 · E2 Dual Trust 비교 실험, 각 3회 ✅ ([13 설계](docs/13-phase3b-e1-e2-design.md), [14 결과](docs/14-phase3b-results.md), [15 OpenSSL 증적](docs/15-openssl-evidence.md))
 - 이후 계획 (2026-12-13 설계 변경): Availability · Safety · Observability 관점의 E1~E6 실험과
   CA Rotation Readiness Validator → [07 연구 설계](docs/07-research-design.md) · [08 재사용·갭 분석](docs/08-reuse-and-gap-analysis.md) · [09 Phase 계획](docs/09-phase-plan.md)
 
@@ -32,6 +32,10 @@ make tls-check              # 호스트에서 openssl s_client 로 127.0.0.1:844
 # Phase 3A (측정 프레임워크)
 make measure-check          # 프레임워크 검증 시나리오 → results/runs/<run_id>/
 make clock                  # 호스트 ↔ Docker VM 시계 오프셋 측정
+
+# Phase 3B (E1/E2)
+make e1 / make e1-order / make e2   # 시나리오 1회 실행 → results/runs/<run_id>/
+make phase3b-compare        # 전 실행 비교 → results/phase3b/comparison.md
 make down
 ```
 
@@ -65,7 +69,7 @@ ca-rotation-lab/
 ├── experiments/
 │   ├── baseline/                run-baseline.sh (6조건), safety-checks.sh
 │   └── framework/               labctl.py (runner), scenarios.py, analyze.py
-├── results/                     실험 결과: pki/, baseline/, runs/<run_id>/ (*.log 는 선별 보존, docs/12)
+├── results/                     실험 결과: pki/, baseline/, runs/<run_id>/, phase3b/ (*.log 는 선별 보존, docs/12)
 └── docs/
     ├── 01-pki-design.md         PKI 구조와 설계 결정
     ├── 02-openssl-commands.md   사용한 OpenSSL 명령어와 각 목적
@@ -78,7 +82,10 @@ ca-rotation-lab/
     ├── 09-phase-plan.md            Phase 3~7 계획과 완료 기준
     ├── 10-measurement-framework.md Phase 3A 측정 프레임워크 설계 (스키마, 시간 기준, 신뢰 저장소 정책)
     ├── 11-phase3a-results.md       Phase 3A 실행·검증 결과 (실패 실행 포함)
-    └── 12-evidence-retention.md    실험 증적 보존 정책과 민감정보 점검
+    ├── 12-evidence-retention.md    실험 증적 보존 정책과 민감정보 점검
+    ├── 13-phase3b-e1-e2-design.md  E1/E2 실행 설계·사전 예측 (실행 전 작성)
+    ├── 14-phase3b-results.md       E1/E1′/E2 결과 비교
+    └── 15-openssl-evidence.md      과제 보고서용 OpenSSL 명령·결과 정리
 ```
 
 ## 생성되는 PKI

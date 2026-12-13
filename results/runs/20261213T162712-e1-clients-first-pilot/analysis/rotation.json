@@ -1,0 +1,622 @@
+{
+ "valid": true,
+ "reasons": [],
+ "strategy": "big_bang_clients_first",
+ "t0_vm_ns": 1797146857839743842,
+ "end_s": 45,
+ "common_window_s": 45,
+ "windows_s": {
+  "S0": [
+   -10.489,
+   0.0
+  ],
+  "rotation": [
+   0.0,
+   45.0
+  ],
+  "common": [
+   0.0,
+   45.0
+  ],
+  "T0-20 a applied (server old)": [
+   0.0,
+   20.0
+  ],
+  "T20-30 b applied (server old)": [
+   20.0,
+   30.0
+  ],
+  "T30-45 c applied, server NEW": [
+   30.0,
+   45.0
+  ],
+  "overall": [
+   -11.845,
+   45.174
+  ],
+  "transition": [
+   0.0,
+   30.551
+  ]
+ },
+ "max_schedule_late_ms": 130.2,
+ "gates": [],
+ "total": {
+  "S0": {
+   "attempts": 63,
+   "tls_verified": 63,
+   "https_ok": 63,
+   "ok": 63,
+   "success_rate": 1.0
+  },
+  "rotation": {
+   "attempts": 269,
+   "tls_verified": 187,
+   "tls_verify_error": 82,
+   "verify_code_20": 82,
+   "ok": 187,
+   "https_ok": 187,
+   "success_rate": 0.6952
+  },
+  "common": {
+   "attempts": 269,
+   "tls_verified": 187,
+   "tls_verify_error": 82,
+   "verify_code_20": 82,
+   "ok": 187,
+   "https_ok": 187,
+   "success_rate": 0.6952
+  },
+  "T0-20 a applied (server old)": {
+   "attempts": 120,
+   "tls_verified": 80,
+   "tls_verify_error": 40,
+   "verify_code_20": 40,
+   "ok": 80,
+   "https_ok": 80,
+   "success_rate": 0.6667
+  },
+  "T20-30 b applied (server old)": {
+   "attempts": 59,
+   "tls_verified": 20,
+   "tls_verify_error": 39,
+   "verify_code_20": 39,
+   "ok": 20,
+   "https_ok": 20,
+   "success_rate": 0.339
+  },
+  "T30-45 c applied, server NEW": {
+   "attempts": 90,
+   "tls_verified": 87,
+   "tls_verify_error": 3,
+   "verify_code_20": 3,
+   "ok": 87,
+   "https_ok": 87,
+   "success_rate": 0.9667
+  },
+  "overall": {
+   "attempts": 344,
+   "tls_verified": 262,
+   "https_ok": 262,
+   "ok": 262,
+   "tls_verify_error": 82,
+   "verify_code_20": 82,
+   "success_rate": 0.7616
+  },
+  "transition": {
+   "attempts": 183,
+   "tls_verified": 101,
+   "tls_verify_error": 82,
+   "verify_code_20": 82,
+   "ok": 101,
+   "https_ok": 101,
+   "success_rate": 0.5519
+  }
+ },
+ "per_client": {
+  "client-a": {
+   "S0": {
+    "attempts": 21,
+    "tls_verified": 21,
+    "https_ok": 21,
+    "ok": 21,
+    "success_rate": 1.0
+   },
+   "rotation": {
+    "attempts": 90,
+    "tls_verified": 29,
+    "tls_verify_error": 61,
+    "verify_code_20": 61,
+    "ok": 29,
+    "https_ok": 29,
+    "success_rate": 0.3222
+   },
+   "common": {
+    "attempts": 90,
+    "tls_verified": 29,
+    "tls_verify_error": 61,
+    "verify_code_20": 61,
+    "ok": 29,
+    "https_ok": 29,
+    "success_rate": 0.3222
+   },
+   "T0-20 a applied (server old)": {
+    "attempts": 40,
+    "tls_verified": 0,
+    "tls_verify_error": 40,
+    "verify_code_20": 40,
+    "ok": 0,
+    "success_rate": 0.0
+   },
+   "T20-30 b applied (server old)": {
+    "attempts": 20,
+    "tls_verified": 0,
+    "tls_verify_error": 20,
+    "verify_code_20": 20,
+    "ok": 0,
+    "success_rate": 0.0
+   },
+   "T30-45 c applied, server NEW": {
+    "attempts": 30,
+    "tls_verified": 29,
+    "tls_verify_error": 1,
+    "verify_code_20": 1,
+    "ok": 29,
+    "https_ok": 29,
+    "success_rate": 0.9667
+   },
+   "episodes": [
+    {
+     "first_fail_s": 0.174,
+     "last_fail_s": 30.173,
+     "recovered_s": 30.674,
+     "failed_requests": 61,
+     "outcomes": {
+      "tls_verify_error:20": 61
+     },
+     "duration_s": 30.5,
+     "duration_lower_s": 29.999,
+     "censored": false
+    }
+   ],
+   "overall": {
+    "attempts": 115,
+    "tls_verified": 54,
+    "https_ok": 54,
+    "ok": 54,
+    "tls_verify_error": 61,
+    "verify_code_20": 61,
+    "success_rate": 0.4696
+   },
+   "transition": {
+    "attempts": 61,
+    "tls_verified": 0,
+    "tls_verify_error": 61,
+    "verify_code_20": 61,
+    "ok": 0,
+    "success_rate": 0.0
+   }
+  },
+  "client-b": {
+   "S0": {
+    "attempts": 21,
+    "tls_verified": 21,
+    "https_ok": 21,
+    "ok": 21,
+    "success_rate": 1.0
+   },
+   "rotation": {
+    "attempts": 89,
+    "tls_verified": 69,
+    "https_ok": 69,
+    "ok": 69,
+    "tls_verify_error": 20,
+    "verify_code_20": 20,
+    "success_rate": 0.7753
+   },
+   "common": {
+    "attempts": 89,
+    "tls_verified": 69,
+    "https_ok": 69,
+    "ok": 69,
+    "tls_verify_error": 20,
+    "verify_code_20": 20,
+    "success_rate": 0.7753
+   },
+   "T0-20 a applied (server old)": {
+    "attempts": 40,
+    "tls_verified": 40,
+    "https_ok": 40,
+    "ok": 40,
+    "success_rate": 1.0
+   },
+   "T20-30 b applied (server old)": {
+    "attempts": 19,
+    "tls_verified": 0,
+    "tls_verify_error": 19,
+    "verify_code_20": 19,
+    "ok": 0,
+    "success_rate": 0.0
+   },
+   "T30-45 c applied, server NEW": {
+    "attempts": 30,
+    "tls_verified": 29,
+    "tls_verify_error": 1,
+    "verify_code_20": 1,
+    "ok": 29,
+    "https_ok": 29,
+    "success_rate": 0.9667
+   },
+   "episodes": [
+    {
+     "first_fail_s": 20.546,
+     "last_fail_s": 30.05,
+     "recovered_s": 30.547,
+     "failed_requests": 20,
+     "outcomes": {
+      "tls_verify_error:20": 20
+     },
+     "duration_s": 10.001,
+     "duration_lower_s": 9.504,
+     "censored": false
+    }
+   ],
+   "overall": {
+    "attempts": 114,
+    "tls_verified": 94,
+    "https_ok": 94,
+    "ok": 94,
+    "tls_verify_error": 20,
+    "verify_code_20": 20,
+    "success_rate": 0.8246
+   },
+   "transition": {
+    "attempts": 61,
+    "tls_verified": 41,
+    "https_ok": 41,
+    "ok": 41,
+    "tls_verify_error": 20,
+    "verify_code_20": 20,
+    "success_rate": 0.6721
+   }
+  },
+  "client-c": {
+   "S0": {
+    "attempts": 21,
+    "tls_verified": 21,
+    "https_ok": 21,
+    "ok": 21,
+    "success_rate": 1.0
+   },
+   "rotation": {
+    "attempts": 90,
+    "tls_verified": 89,
+    "https_ok": 89,
+    "ok": 89,
+    "tls_verify_error": 1,
+    "verify_code_20": 1,
+    "success_rate": 0.9889
+   },
+   "common": {
+    "attempts": 90,
+    "tls_verified": 89,
+    "https_ok": 89,
+    "ok": 89,
+    "tls_verify_error": 1,
+    "verify_code_20": 1,
+    "success_rate": 0.9889
+   },
+   "T0-20 a applied (server old)": {
+    "attempts": 40,
+    "tls_verified": 40,
+    "https_ok": 40,
+    "ok": 40,
+    "success_rate": 1.0
+   },
+   "T20-30 b applied (server old)": {
+    "attempts": 20,
+    "tls_verified": 20,
+    "https_ok": 20,
+    "ok": 20,
+    "success_rate": 1.0
+   },
+   "T30-45 c applied, server NEW": {
+    "attempts": 30,
+    "tls_verified": 29,
+    "tls_verify_error": 1,
+    "verify_code_20": 1,
+    "ok": 29,
+    "https_ok": 29,
+    "success_rate": 0.9667
+   },
+   "episodes": [
+    {
+     "first_fail_s": 30.159,
+     "last_fail_s": 30.159,
+     "recovered_s": 30.657,
+     "failed_requests": 1,
+     "outcomes": {
+      "tls_verify_error:20": 1
+     },
+     "duration_s": 0.498,
+     "duration_lower_s": 0.0,
+     "censored": false
+    }
+   ],
+   "overall": {
+    "attempts": 115,
+    "tls_verified": 114,
+    "https_ok": 114,
+    "ok": 114,
+    "tls_verify_error": 1,
+    "verify_code_20": 1,
+    "success_rate": 0.9913
+   },
+   "transition": {
+    "attempts": 61,
+    "tls_verified": 60,
+    "https_ok": 60,
+    "ok": 60,
+    "tls_verify_error": 1,
+    "verify_code_20": 1,
+    "success_rate": 0.9836
+   }
+  }
+ },
+ "file_ne_runtime": {
+  "client-a": {
+   "requests_file_ne_runtime": 0,
+   "times_s": []
+  },
+  "client-b": {
+   "requests_file_ne_runtime": 0,
+   "times_s": []
+  },
+  "client-c": {
+   "requests_file_ne_runtime": 0,
+   "times_s": []
+  }
+ },
+ "gaps": {
+  "client-a": {
+   "gaps_over_2x_interval": [],
+   "process_instances": 1
+  },
+  "client-b": {
+   "gaps_over_2x_interval": [],
+   "process_instances": 2
+  },
+  "client-c": {
+   "gaps_over_2x_interval": [],
+   "process_instances": 1
+  }
+ },
+ "runtime_final_first_seen_s": {
+  "client-a": 0.174,
+  "client-b": 20.546,
+  "client-c": 30.159
+ },
+ "server_observed": {
+  "switch_requested_s": [
+   30.13
+  ],
+  "switch_completed_s": [
+   30.259
+  ],
+  "access_log_first_new_s": 30.551,
+  "access_log_last_old_s": 29.665,
+  "client_first_ok_served_new_s": 30.547,
+  "diag_served_leaf_issuer": [
+   {
+    "label": "S0",
+    "client": "client-a",
+    "leaf_issuer": "CN=CA Rotation Lab OLD Intermediate CA G1",
+    "s_client_verify_code": "0",
+    "trust_file_mode": "old",
+    "offline_verify_error": null
+   },
+   {
+    "label": "S0",
+    "client": "client-b",
+    "leaf_issuer": "CN=CA Rotation Lab OLD Intermediate CA G1",
+    "s_client_verify_code": "0",
+    "trust_file_mode": "old",
+    "offline_verify_error": null
+   },
+   {
+    "label": "S0",
+    "client": "client-c",
+    "leaf_issuer": "CN=CA Rotation Lab OLD Intermediate CA G1",
+    "s_client_verify_code": "0",
+    "trust_file_mode": "old",
+    "offline_verify_error": null
+   },
+   {
+    "label": "T+8 a new-only, server OLD",
+    "client": "client-a",
+    "leaf_issuer": "CN=CA Rotation Lab OLD Intermediate CA G1",
+    "s_client_verify_code": "20",
+    "trust_file_mode": "new",
+    "offline_verify_error": "20"
+   },
+   {
+    "label": "T+8 a new-only, server OLD",
+    "client": "client-b",
+    "leaf_issuer": "CN=CA Rotation Lab OLD Intermediate CA G1",
+    "s_client_verify_code": "0",
+    "trust_file_mode": "old",
+    "offline_verify_error": null
+   },
+   {
+    "label": "T+8 a new-only, server OLD",
+    "client": "client-c",
+    "leaf_issuer": "CN=CA Rotation Lab OLD Intermediate CA G1",
+    "s_client_verify_code": "0",
+    "trust_file_mode": "old",
+    "offline_verify_error": null
+   },
+   {
+    "label": "T+40 all applied, server NEW",
+    "client": "client-a",
+    "leaf_issuer": "CN=CA Rotation Lab NEW Intermediate CA G2",
+    "s_client_verify_code": "0",
+    "trust_file_mode": "new",
+    "offline_verify_error": null
+   },
+   {
+    "label": "T+40 all applied, server NEW",
+    "client": "client-b",
+    "leaf_issuer": "CN=CA Rotation Lab NEW Intermediate CA G2",
+    "s_client_verify_code": "0",
+    "trust_file_mode": "new",
+    "offline_verify_error": null
+   },
+   {
+    "label": "T+40 all applied, server NEW",
+    "client": "client-c",
+    "leaf_issuer": "CN=CA Rotation Lab NEW Intermediate CA G2",
+    "s_client_verify_code": "0",
+    "trust_file_mode": "new",
+    "offline_verify_error": null
+   }
+  ]
+ },
+ "completion_s": 30.551,
+ "final_state": {
+  "client-a": {
+   "runtime_is_final": true,
+   "outcome": "ok",
+   "served_profile": "new"
+  },
+  "client-b": {
+   "runtime_is_final": true,
+   "outcome": "ok",
+   "served_profile": "new"
+  },
+  "client-c": {
+   "runtime_is_final": true,
+   "outcome": "ok",
+   "served_profile": "new"
+  }
+ },
+ "timing": {
+  "last_apply_planned_s": 30,
+  "server_switch_planned_s": [
+   30
+  ],
+  "completion_minus_last_apply_planned_s": 0.551,
+  "configured_window_s": 45,
+  "state_change_operations": {
+   "client.trust_file_set": 3,
+   "client.restart": 1,
+   "server.switch_cert": 1
+  },
+  "state_change_operation_count": 5,
+  "state_change_command_total_ms": 727.6,
+  "client_applies": 3,
+  "client_restarts": 1,
+  "gate_planned_s": null,
+  "gate_confirmed_after_s": null,
+  "diagnostics": 6,
+  "diagnostic_command_total_ms": 957.6
+ },
+ "schedule": [
+  {
+   "event_id": "R0019",
+   "action": "client.trust_file_set",
+   "target": "client-a",
+   "params": {
+    "mode": "new",
+    "apply": true
+   },
+   "at_s": 0,
+   "late_ms": 0.1,
+   "requested_s": 0.0,
+   "completed_s": 0.085,
+   "exit_code": 0
+  },
+  {
+   "event_id": "R0020",
+   "action": "diagnostic.tls_diag",
+   "target": "client-a",
+   "params": {
+    "label": "T+8 a new-only, server OLD",
+    "file": "D004-client-a.txt"
+   },
+   "at_s": 8,
+   "late_ms": 0.0,
+   "requested_s": 8.004,
+   "completed_s": 8.198,
+   "exit_code": 0
+  },
+  {
+   "event_id": "R0023",
+   "action": "client.trust_file_set",
+   "target": "client-b",
+   "params": {
+    "mode": "new",
+    "apply": true
+   },
+   "at_s": 20,
+   "late_ms": 0.0,
+   "requested_s": 20.005,
+   "completed_s": 20.132,
+   "exit_code": 0
+  },
+  {
+   "event_id": "R0024",
+   "action": "client.restart",
+   "target": "client-b",
+   "params": {
+    "apply": true,
+    "mode": "new"
+   },
+   "at_s": 20,
+   "late_ms": 0.0,
+   "requested_s": 20.133,
+   "completed_s": 20.394,
+   "exit_code": 0
+  },
+  {
+   "event_id": "R0025",
+   "action": "client.trust_file_set",
+   "target": "client-c",
+   "params": {
+    "mode": "new",
+    "apply": true
+   },
+   "at_s": 30,
+   "late_ms": 0.0,
+   "requested_s": 30.004,
+   "completed_s": 30.129,
+   "exit_code": 0
+  },
+  {
+   "event_id": "R0026",
+   "action": "server.switch_cert",
+   "target": "server",
+   "params": {
+    "profile": "new"
+   },
+   "at_s": 30,
+   "late_ms": 130.2,
+   "requested_s": 30.13,
+   "completed_s": 30.259,
+   "exit_code": 0
+  },
+  {
+   "event_id": "R0027",
+   "action": "diagnostic.tls_diag",
+   "target": "client-a",
+   "params": {
+    "label": "T+40 all applied, server NEW",
+    "file": "D007-client-a.txt"
+   },
+   "at_s": 40,
+   "late_ms": 0.0,
+   "requested_s": 40.005,
+   "completed_s": 40.195,
+   "exit_code": 0
+  }
+ ]
+}

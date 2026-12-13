@@ -1,0 +1,2637 @@
+{
+ "runs": [
+  {
+   "run_id": "20261213T162552-e1-bigbang-pilot",
+   "scenario": "e1-bigbang",
+   "tag": "pilot",
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "13773e64ed28",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T162712-e1-clients-first-pilot",
+   "scenario": "e1-clients-first",
+   "tag": "pilot",
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "13773e64ed28",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T162824-e2-dual-trust-pilot",
+   "scenario": "e2-dual-trust",
+   "tag": "pilot",
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "13773e64ed28",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T163225-e1-bigbang",
+   "scenario": "e1-bigbang",
+   "tag": null,
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "1ed2715d90d4",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T163337-e1-clients-first",
+   "scenario": "e1-clients-first",
+   "tag": null,
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "1ed2715d90d4",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T163447-e2-dual-trust",
+   "scenario": "e2-dual-trust",
+   "tag": null,
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "1ed2715d90d4",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T163638-e1-bigbang",
+   "scenario": "e1-bigbang",
+   "tag": null,
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "1ed2715d90d4",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T163749-e1-clients-first",
+   "scenario": "e1-clients-first",
+   "tag": null,
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "1ed2715d90d4",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T163901-e2-dual-trust",
+   "scenario": "e2-dual-trust",
+   "tag": null,
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "1ed2715d90d4",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T164053-e1-bigbang",
+   "scenario": "e1-bigbang",
+   "tag": null,
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "1ed2715d90d4",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T164204-e1-clients-first",
+   "scenario": "e1-clients-first",
+   "tag": null,
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "1ed2715d90d4",
+   "valid": true,
+   "reasons": []
+  },
+  {
+   "run_id": "20261213T164314-e2-dual-trust",
+   "scenario": "e2-dual-trust",
+   "tag": null,
+   "commit": "3f6f037",
+   "code_dirty": true,
+   "code_patch_sha256": "1ed2715d90d4",
+   "valid": true,
+   "reasons": []
+  }
+ ],
+ "per_run": [
+  {
+   "run_id": "20261213T162552-e1-bigbang-pilot",
+   "scenario": "e1-bigbang",
+   "included": false,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 1,
+     "verify_20": 1,
+     "attempts_rotation": 90,
+     "success_rotation": 0.9889,
+     "success_common": 0.9889,
+     "success_overall": 0.9913,
+     "success_transition": 0.9833,
+     "connect_fail_rotation": 0,
+     "outage_s": 0.502,
+     "outage_lower_s": 0.0,
+     "episodes": 1,
+     "first_fail_s": 0.13,
+     "recovered_s": 0.632
+    },
+    "client-b": {
+     "failed_rotation": 40,
+     "verify_20": 40,
+     "attempts_rotation": 89,
+     "success_rotation": 0.5506,
+     "success_common": 0.5506,
+     "success_overall": 0.6491,
+     "success_transition": 0.3333,
+     "connect_fail_rotation": 0,
+     "outage_s": 20.458,
+     "outage_lower_s": 19.501,
+     "episodes": 1,
+     "first_fail_s": 0.644,
+     "recovered_s": 21.102
+    },
+    "client-c": {
+     "failed_rotation": 60,
+     "verify_20": 60,
+     "attempts_rotation": 90,
+     "success_rotation": 0.3333,
+     "success_common": 0.3333,
+     "success_overall": 0.4783,
+     "success_transition": 0.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 30.001,
+     "outage_lower_s": 29.501,
+     "episodes": 1,
+     "first_fail_s": 0.127,
+     "recovered_s": 30.128
+    }
+   },
+   "total_rotation": {
+    "attempts": 269,
+    "tls_verified": 168,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "ok": 168,
+    "https_ok": 168,
+    "success_rate": 0.6245
+   },
+   "total_common": {
+    "attempts": 269,
+    "tls_verified": 168,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "ok": 168,
+    "https_ok": 168,
+    "success_rate": 0.6245
+   },
+   "completion_s": 30.128,
+   "end_s": 45,
+   "total_overall": {
+    "attempts": 344,
+    "tls_verified": 243,
+    "https_ok": 243,
+    "ok": 243,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "success_rate": 0.7064
+   },
+   "total_transition": {
+    "attempts": 180,
+    "tls_verified": 79,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "ok": 79,
+    "https_ok": 79,
+    "success_rate": 0.4389
+   },
+   "timing": {
+    "last_apply_planned_s": 30,
+    "server_switch_planned_s": [
+     0
+    ],
+    "completion_minus_last_apply_planned_s": 0.128,
+    "configured_window_s": 45,
+    "state_change_operations": {
+     "server.switch_cert": 1,
+     "client.trust_file_set": 3,
+     "client.restart": 1
+    },
+    "state_change_operation_count": 5,
+    "state_change_command_total_ms": 1216.5,
+    "client_applies": 3,
+    "client_restarts": 1,
+    "gate_planned_s": null,
+    "gate_confirmed_after_s": null,
+    "diagnostics": 6,
+    "diagnostic_command_total_ms": 929.4
+   },
+   "max_late_ms": 102.0,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 0,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T162712-e1-clients-first-pilot",
+   "scenario": "e1-clients-first",
+   "included": false,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 61,
+     "verify_20": 61,
+     "attempts_rotation": 90,
+     "success_rotation": 0.3222,
+     "success_common": 0.3222,
+     "success_overall": 0.4696,
+     "success_transition": 0.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 30.5,
+     "outage_lower_s": 29.999,
+     "episodes": 1,
+     "first_fail_s": 0.174,
+     "recovered_s": 30.674
+    },
+    "client-b": {
+     "failed_rotation": 20,
+     "verify_20": 20,
+     "attempts_rotation": 89,
+     "success_rotation": 0.7753,
+     "success_common": 0.7753,
+     "success_overall": 0.8246,
+     "success_transition": 0.6721,
+     "connect_fail_rotation": 0,
+     "outage_s": 10.001,
+     "outage_lower_s": 9.504,
+     "episodes": 1,
+     "first_fail_s": 20.546,
+     "recovered_s": 30.547
+    },
+    "client-c": {
+     "failed_rotation": 1,
+     "verify_20": 1,
+     "attempts_rotation": 90,
+     "success_rotation": 0.9889,
+     "success_common": 0.9889,
+     "success_overall": 0.9913,
+     "success_transition": 0.9836,
+     "connect_fail_rotation": 0,
+     "outage_s": 0.498,
+     "outage_lower_s": 0.0,
+     "episodes": 1,
+     "first_fail_s": 30.159,
+     "recovered_s": 30.657
+    }
+   },
+   "total_rotation": {
+    "attempts": 269,
+    "tls_verified": 187,
+    "tls_verify_error": 82,
+    "verify_code_20": 82,
+    "ok": 187,
+    "https_ok": 187,
+    "success_rate": 0.6952
+   },
+   "total_common": {
+    "attempts": 269,
+    "tls_verified": 187,
+    "tls_verify_error": 82,
+    "verify_code_20": 82,
+    "ok": 187,
+    "https_ok": 187,
+    "success_rate": 0.6952
+   },
+   "completion_s": 30.551,
+   "end_s": 45,
+   "total_overall": {
+    "attempts": 344,
+    "tls_verified": 262,
+    "https_ok": 262,
+    "ok": 262,
+    "tls_verify_error": 82,
+    "verify_code_20": 82,
+    "success_rate": 0.7616
+   },
+   "total_transition": {
+    "attempts": 183,
+    "tls_verified": 101,
+    "tls_verify_error": 82,
+    "verify_code_20": 82,
+    "ok": 101,
+    "https_ok": 101,
+    "success_rate": 0.5519
+   },
+   "timing": {
+    "last_apply_planned_s": 30,
+    "server_switch_planned_s": [
+     30
+    ],
+    "completion_minus_last_apply_planned_s": 0.551,
+    "configured_window_s": 45,
+    "state_change_operations": {
+     "client.trust_file_set": 3,
+     "client.restart": 1,
+     "server.switch_cert": 1
+    },
+    "state_change_operation_count": 5,
+    "state_change_command_total_ms": 727.6,
+    "client_applies": 3,
+    "client_restarts": 1,
+    "gate_planned_s": null,
+    "gate_confirmed_after_s": null,
+    "diagnostics": 6,
+    "diagnostic_command_total_ms": 957.6
+   },
+   "max_late_ms": 130.2,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 0,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T162824-e2-dual-trust-pilot",
+   "scenario": "e2-dual-trust",
+   "included": false,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 170,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    },
+    "client-b": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 169,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    },
+    "client-c": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 170,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    }
+   },
+   "total_rotation": {
+    "attempts": 509,
+    "tls_verified": 509,
+    "https_ok": 509,
+    "ok": 509,
+    "success_rate": 1.0
+   },
+   "total_common": {
+    "attempts": 270,
+    "tls_verified": 270,
+    "https_ok": 270,
+    "ok": 270,
+    "success_rate": 1.0
+   },
+   "completion_s": 70.151,
+   "end_s": 85,
+   "total_overall": {
+    "attempts": 583,
+    "tls_verified": 583,
+    "https_ok": 583,
+    "ok": 583,
+    "success_rate": 1.0
+   },
+   "total_transition": {
+    "attempts": 421,
+    "tls_verified": 421,
+    "https_ok": 421,
+    "ok": 421,
+    "success_rate": 1.0
+   },
+   "timing": {
+    "last_apply_planned_s": 70,
+    "server_switch_planned_s": [
+     36
+    ],
+    "completion_minus_last_apply_planned_s": 0.151,
+    "configured_window_s": 85,
+    "state_change_operations": {
+     "client.trust_file_set": 6,
+     "client.restart": 2,
+     "server.switch_cert": 1
+    },
+    "state_change_operation_count": 9,
+    "state_change_command_total_ms": 2197.8,
+    "client_applies": 6,
+    "client_restarts": 2,
+    "gate_planned_s": 31,
+    "gate_confirmed_after_s": 1.592,
+    "diagnostics": 9,
+    "diagnostic_command_total_ms": 1571.4
+   },
+   "max_late_ms": 0.1,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 0,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T163225-e1-bigbang",
+   "scenario": "e1-bigbang",
+   "included": true,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 1,
+     "verify_20": 1,
+     "attempts_rotation": 90,
+     "success_rotation": 0.9889,
+     "success_common": 0.9889,
+     "success_overall": 0.9913,
+     "success_transition": 0.9836,
+     "connect_fail_rotation": 0,
+     "outage_s": 0.501,
+     "outage_lower_s": 0.0,
+     "episodes": 1,
+     "first_fail_s": 0.155,
+     "recovered_s": 0.656
+    },
+    "client-b": {
+     "failed_rotation": 40,
+     "verify_20": 40,
+     "attempts_rotation": 90,
+     "success_rotation": 0.5556,
+     "success_common": 0.5556,
+     "success_overall": 0.6491,
+     "success_transition": 0.3333,
+     "connect_fail_rotation": 0,
+     "outage_s": 20.324,
+     "outage_lower_s": 19.496,
+     "episodes": 1,
+     "first_fail_s": 0.652,
+     "recovered_s": 20.976
+    },
+    "client-c": {
+     "failed_rotation": 60,
+     "verify_20": 60,
+     "attempts_rotation": 90,
+     "success_rotation": 0.3333,
+     "success_common": 0.3333,
+     "success_overall": 0.4783,
+     "success_transition": 0.0164,
+     "connect_fail_rotation": 0,
+     "outage_s": 30.0,
+     "outage_lower_s": 29.501,
+     "episodes": 1,
+     "first_fail_s": 0.16,
+     "recovered_s": 30.161
+    }
+   },
+   "total_rotation": {
+    "attempts": 270,
+    "tls_verified": 169,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "ok": 169,
+    "https_ok": 169,
+    "success_rate": 0.6259
+   },
+   "total_common": {
+    "attempts": 270,
+    "tls_verified": 169,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "ok": 169,
+    "https_ok": 169,
+    "success_rate": 0.6259
+   },
+   "completion_s": 30.161,
+   "end_s": 45,
+   "total_overall": {
+    "attempts": 344,
+    "tls_verified": 243,
+    "https_ok": 243,
+    "ok": 243,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "success_rate": 0.7064
+   },
+   "total_transition": {
+    "attempts": 182,
+    "tls_verified": 81,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "ok": 81,
+    "https_ok": 81,
+    "success_rate": 0.4451
+   },
+   "timing": {
+    "last_apply_planned_s": 30,
+    "server_switch_planned_s": [
+     0
+    ],
+    "completion_minus_last_apply_planned_s": 0.161,
+    "configured_window_s": 45,
+    "state_change_operations": {
+     "server.switch_cert": 1,
+     "client.trust_file_set": 3,
+     "client.restart": 1
+    },
+    "state_change_operation_count": 5,
+    "state_change_command_total_ms": 1141.1,
+    "client_applies": 3,
+    "client_restarts": 1,
+    "gate_planned_s": null,
+    "gate_confirmed_after_s": null,
+    "diagnostics": 6,
+    "diagnostic_command_total_ms": 944.6
+   },
+   "max_late_ms": 92.9,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 1,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T163337-e1-clients-first",
+   "scenario": "e1-clients-first",
+   "included": true,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 61,
+     "verify_20": 61,
+     "attempts_rotation": 90,
+     "success_rotation": 0.3222,
+     "success_common": 0.3222,
+     "success_overall": 0.4696,
+     "success_transition": 0.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 30.503,
+     "outage_lower_s": 29.998,
+     "episodes": 1,
+     "first_fail_s": 0.144,
+     "recovered_s": 30.648
+    },
+    "client-b": {
+     "failed_rotation": 19,
+     "verify_20": 19,
+     "attempts_rotation": 90,
+     "success_rotation": 0.7889,
+     "success_common": 0.7889,
+     "success_overall": 0.8333,
+     "success_transition": 0.6885,
+     "connect_fail_rotation": 0,
+     "outage_s": 9.503,
+     "outage_lower_s": 9.002,
+     "episodes": 1,
+     "first_fail_s": 20.967,
+     "recovered_s": 30.47
+    },
+    "client-c": {
+     "failed_rotation": 1,
+     "verify_20": 1,
+     "attempts_rotation": 90,
+     "success_rotation": 0.9889,
+     "success_common": 0.9889,
+     "success_overall": 0.9913,
+     "success_transition": 0.9836,
+     "connect_fail_rotation": 0,
+     "outage_s": 0.499,
+     "outage_lower_s": 0.0,
+     "episodes": 1,
+     "first_fail_s": 30.156,
+     "recovered_s": 30.655
+    }
+   },
+   "total_rotation": {
+    "attempts": 270,
+    "tls_verified": 189,
+    "tls_verify_error": 81,
+    "verify_code_20": 81,
+    "ok": 189,
+    "https_ok": 189,
+    "success_rate": 0.7
+   },
+   "total_common": {
+    "attempts": 270,
+    "tls_verified": 189,
+    "tls_verify_error": 81,
+    "verify_code_20": 81,
+    "ok": 189,
+    "https_ok": 189,
+    "success_rate": 0.7
+   },
+   "completion_s": 30.476,
+   "end_s": 45,
+   "total_overall": {
+    "attempts": 344,
+    "tls_verified": 263,
+    "https_ok": 263,
+    "ok": 263,
+    "tls_verify_error": 81,
+    "verify_code_20": 81,
+    "success_rate": 0.7645
+   },
+   "total_transition": {
+    "attempts": 183,
+    "tls_verified": 102,
+    "tls_verify_error": 81,
+    "verify_code_20": 81,
+    "ok": 102,
+    "https_ok": 102,
+    "success_rate": 0.5574
+   },
+   "timing": {
+    "last_apply_planned_s": 30,
+    "server_switch_planned_s": [
+     30
+    ],
+    "completion_minus_last_apply_planned_s": 0.476,
+    "configured_window_s": 45,
+    "state_change_operations": {
+     "client.trust_file_set": 3,
+     "client.restart": 1,
+     "server.switch_cert": 1
+    },
+    "state_change_operation_count": 5,
+    "state_change_command_total_ms": 1147.7,
+    "client_applies": 3,
+    "client_restarts": 1,
+    "gate_planned_s": null,
+    "gate_confirmed_after_s": null,
+    "diagnostics": 6,
+    "diagnostic_command_total_ms": 986.8
+   },
+   "max_late_ms": 147.1,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 1,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T163447-e2-dual-trust",
+   "scenario": "e2-dual-trust",
+   "included": true,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 170,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    },
+    "client-b": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 169,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    },
+    "client-c": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 170,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    }
+   },
+   "total_rotation": {
+    "attempts": 509,
+    "tls_verified": 509,
+    "https_ok": 509,
+    "ok": 509,
+    "success_rate": 1.0
+   },
+   "total_common": {
+    "attempts": 269,
+    "tls_verified": 269,
+    "https_ok": 269,
+    "ok": 269,
+    "success_rate": 1.0
+   },
+   "completion_s": 70.185,
+   "end_s": 85,
+   "total_overall": {
+    "attempts": 583,
+    "tls_verified": 583,
+    "https_ok": 583,
+    "ok": 583,
+    "success_rate": 1.0
+   },
+   "total_transition": {
+    "attempts": 421,
+    "tls_verified": 421,
+    "https_ok": 421,
+    "ok": 421,
+    "success_rate": 1.0
+   },
+   "timing": {
+    "last_apply_planned_s": 70,
+    "server_switch_planned_s": [
+     36
+    ],
+    "completion_minus_last_apply_planned_s": 0.185,
+    "configured_window_s": 85,
+    "state_change_operations": {
+     "client.trust_file_set": 6,
+     "client.restart": 2,
+     "server.switch_cert": 1
+    },
+    "state_change_operation_count": 9,
+    "state_change_command_total_ms": 2176.1,
+    "client_applies": 6,
+    "client_restarts": 2,
+    "gate_planned_s": 31,
+    "gate_confirmed_after_s": 1.516,
+    "diagnostics": 9,
+    "diagnostic_command_total_ms": 1429.8
+   },
+   "max_late_ms": 0.1,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 1,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T163638-e1-bigbang",
+   "scenario": "e1-bigbang",
+   "included": true,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 90,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    },
+    "client-b": {
+     "failed_rotation": 41,
+     "verify_20": 41,
+     "attempts_rotation": 90,
+     "success_rotation": 0.5444,
+     "success_common": 0.5444,
+     "success_overall": 0.6404,
+     "success_transition": 0.3167,
+     "connect_fail_rotation": 0,
+     "outage_s": 20.834,
+     "outage_lower_s": 20.0,
+     "episodes": 1,
+     "first_fail_s": 0.159,
+     "recovered_s": 20.993
+    },
+    "client-c": {
+     "failed_rotation": 60,
+     "verify_20": 60,
+     "attempts_rotation": 90,
+     "success_rotation": 0.3333,
+     "success_common": 0.3333,
+     "success_overall": 0.4783,
+     "success_transition": 0.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 30.001,
+     "outage_lower_s": 29.502,
+     "episodes": 1,
+     "first_fail_s": 0.168,
+     "recovered_s": 30.169
+    }
+   },
+   "total_rotation": {
+    "attempts": 270,
+    "tls_verified": 169,
+    "https_ok": 169,
+    "ok": 169,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "success_rate": 0.6259
+   },
+   "total_common": {
+    "attempts": 270,
+    "tls_verified": 169,
+    "https_ok": 169,
+    "ok": 169,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "success_rate": 0.6259
+   },
+   "completion_s": 30.169,
+   "end_s": 45,
+   "total_overall": {
+    "attempts": 344,
+    "tls_verified": 243,
+    "https_ok": 243,
+    "ok": 243,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "success_rate": 0.7064
+   },
+   "total_transition": {
+    "attempts": 180,
+    "tls_verified": 79,
+    "https_ok": 79,
+    "ok": 79,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "success_rate": 0.4389
+   },
+   "timing": {
+    "last_apply_planned_s": 30,
+    "server_switch_planned_s": [
+     0
+    ],
+    "completion_minus_last_apply_planned_s": 0.169,
+    "configured_window_s": 45,
+    "state_change_operations": {
+     "server.switch_cert": 1,
+     "client.trust_file_set": 3,
+     "client.restart": 1
+    },
+    "state_change_operation_count": 5,
+    "state_change_command_total_ms": 1167.9,
+    "client_applies": 3,
+    "client_restarts": 1,
+    "gate_planned_s": null,
+    "gate_confirmed_after_s": null,
+    "diagnostics": 6,
+    "diagnostic_command_total_ms": 926.4
+   },
+   "max_late_ms": 93.4,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 1,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T163749-e1-clients-first",
+   "scenario": "e1-clients-first",
+   "included": true,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 61,
+     "verify_20": 61,
+     "attempts_rotation": 90,
+     "success_rotation": 0.3222,
+     "success_common": 0.3222,
+     "success_overall": 0.4696,
+     "success_transition": 0.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 30.51,
+     "outage_lower_s": 30.009,
+     "episodes": 1,
+     "first_fail_s": 0.107,
+     "recovered_s": 30.617
+    },
+    "client-b": {
+     "failed_rotation": 19,
+     "verify_20": 19,
+     "attempts_rotation": 90,
+     "success_rotation": 0.7889,
+     "success_common": 0.7889,
+     "success_overall": 0.8333,
+     "success_transition": 0.6885,
+     "connect_fail_rotation": 0,
+     "outage_s": 9.506,
+     "outage_lower_s": 9.006,
+     "episodes": 1,
+     "first_fail_s": 20.977,
+     "recovered_s": 30.483
+    },
+    "client-c": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 90,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    }
+   },
+   "total_rotation": {
+    "attempts": 270,
+    "tls_verified": 190,
+    "tls_verify_error": 80,
+    "verify_code_20": 80,
+    "ok": 190,
+    "https_ok": 190,
+    "success_rate": 0.7037
+   },
+   "total_common": {
+    "attempts": 270,
+    "tls_verified": 190,
+    "tls_verify_error": 80,
+    "verify_code_20": 80,
+    "ok": 190,
+    "https_ok": 190,
+    "success_rate": 0.7037
+   },
+   "completion_s": 30.597,
+   "end_s": 45,
+   "total_overall": {
+    "attempts": 344,
+    "tls_verified": 264,
+    "https_ok": 264,
+    "ok": 264,
+    "tls_verify_error": 80,
+    "verify_code_20": 80,
+    "success_rate": 0.7674
+   },
+   "total_transition": {
+    "attempts": 184,
+    "tls_verified": 104,
+    "tls_verify_error": 80,
+    "verify_code_20": 80,
+    "ok": 104,
+    "https_ok": 104,
+    "success_rate": 0.5652
+   },
+   "timing": {
+    "last_apply_planned_s": 30,
+    "server_switch_planned_s": [
+     30
+    ],
+    "completion_minus_last_apply_planned_s": 0.597,
+    "configured_window_s": 45,
+    "state_change_operations": {
+     "client.trust_file_set": 3,
+     "client.restart": 1,
+     "server.switch_cert": 1
+    },
+    "state_change_operation_count": 5,
+    "state_change_command_total_ms": 1164.5,
+    "client_applies": 3,
+    "client_restarts": 1,
+    "gate_planned_s": null,
+    "gate_confirmed_after_s": null,
+    "diagnostics": 6,
+    "diagnostic_command_total_ms": 1004.0
+   },
+   "max_late_ms": 154.2,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 0,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T163901-e2-dual-trust",
+   "scenario": "e2-dual-trust",
+   "included": true,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 170,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    },
+    "client-b": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 169,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    },
+    "client-c": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 170,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    }
+   },
+   "total_rotation": {
+    "attempts": 509,
+    "tls_verified": 509,
+    "https_ok": 509,
+    "ok": 509,
+    "success_rate": 1.0
+   },
+   "total_common": {
+    "attempts": 270,
+    "tls_verified": 270,
+    "https_ok": 270,
+    "ok": 270,
+    "success_rate": 1.0
+   },
+   "completion_s": 70.2,
+   "end_s": 85,
+   "total_overall": {
+    "attempts": 583,
+    "tls_verified": 583,
+    "https_ok": 583,
+    "ok": 583,
+    "success_rate": 1.0
+   },
+   "total_transition": {
+    "attempts": 420,
+    "tls_verified": 420,
+    "https_ok": 420,
+    "ok": 420,
+    "success_rate": 1.0
+   },
+   "timing": {
+    "last_apply_planned_s": 70,
+    "server_switch_planned_s": [
+     36
+    ],
+    "completion_minus_last_apply_planned_s": 0.2,
+    "configured_window_s": 85,
+    "state_change_operations": {
+     "client.trust_file_set": 6,
+     "client.restart": 2,
+     "server.switch_cert": 1
+    },
+    "state_change_operation_count": 9,
+    "state_change_command_total_ms": 2158.7,
+    "client_applies": 6,
+    "client_restarts": 2,
+    "gate_planned_s": 31,
+    "gate_confirmed_after_s": 2.25,
+    "diagnostics": 9,
+    "diagnostic_command_total_ms": 1439.4
+   },
+   "max_late_ms": 0.1,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 1,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T164053-e1-bigbang",
+   "scenario": "e1-bigbang",
+   "included": true,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 90,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    },
+    "client-b": {
+     "failed_rotation": 41,
+     "verify_20": 41,
+     "attempts_rotation": 89,
+     "success_rotation": 0.5393,
+     "success_common": 0.5393,
+     "success_overall": 0.6404,
+     "success_transition": 0.3167,
+     "connect_fail_rotation": 0,
+     "outage_s": 20.838,
+     "outage_lower_s": 19.998,
+     "episodes": 1,
+     "first_fail_s": 0.199,
+     "recovered_s": 21.037
+    },
+    "client-c": {
+     "failed_rotation": 60,
+     "verify_20": 60,
+     "attempts_rotation": 90,
+     "success_rotation": 0.3333,
+     "success_common": 0.3333,
+     "success_overall": 0.4783,
+     "success_transition": 0.0164,
+     "connect_fail_rotation": 0,
+     "outage_s": 30.004,
+     "outage_lower_s": 29.499,
+     "episodes": 1,
+     "first_fail_s": 0.199,
+     "recovered_s": 30.203
+    }
+   },
+   "total_rotation": {
+    "attempts": 269,
+    "tls_verified": 168,
+    "https_ok": 168,
+    "ok": 168,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "success_rate": 0.6245
+   },
+   "total_common": {
+    "attempts": 269,
+    "tls_verified": 168,
+    "https_ok": 168,
+    "ok": 168,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "success_rate": 0.6245
+   },
+   "completion_s": 30.203,
+   "end_s": 45,
+   "total_overall": {
+    "attempts": 344,
+    "tls_verified": 243,
+    "https_ok": 243,
+    "ok": 243,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "success_rate": 0.7064
+   },
+   "total_transition": {
+    "attempts": 181,
+    "tls_verified": 80,
+    "https_ok": 80,
+    "ok": 80,
+    "tls_verify_error": 101,
+    "verify_code_20": 101,
+    "success_rate": 0.442
+   },
+   "timing": {
+    "last_apply_planned_s": 30,
+    "server_switch_planned_s": [
+     0
+    ],
+    "completion_minus_last_apply_planned_s": 0.203,
+    "configured_window_s": 45,
+    "state_change_operations": {
+     "server.switch_cert": 1,
+     "client.trust_file_set": 3,
+     "client.restart": 1
+    },
+    "state_change_operation_count": 5,
+    "state_change_command_total_ms": 1179.8,
+    "client_applies": 3,
+    "client_restarts": 1,
+    "gate_planned_s": null,
+    "gate_confirmed_after_s": null,
+    "diagnostics": 6,
+    "diagnostic_command_total_ms": 954.7
+   },
+   "max_late_ms": 91.6,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 1,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T164204-e1-clients-first",
+   "scenario": "e1-clients-first",
+   "included": true,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 60,
+     "verify_20": 60,
+     "attempts_rotation": 90,
+     "success_rotation": 0.3333,
+     "success_common": 0.3333,
+     "success_overall": 0.4737,
+     "success_transition": 0.0164,
+     "connect_fail_rotation": 0,
+     "outage_s": 29.995,
+     "outage_lower_s": 29.496,
+     "episodes": 1,
+     "first_fail_s": 0.254,
+     "recovered_s": 30.249
+    },
+    "client-b": {
+     "failed_rotation": 20,
+     "verify_20": 20,
+     "attempts_rotation": 89,
+     "success_rotation": 0.7753,
+     "success_common": 0.7753,
+     "success_overall": 0.8246,
+     "success_transition": 0.6667,
+     "connect_fail_rotation": 0,
+     "outage_s": 10.001,
+     "outage_lower_s": 9.505,
+     "episodes": 1,
+     "first_fail_s": 20.522,
+     "recovered_s": 30.523
+    },
+    "client-c": {
+     "failed_rotation": 1,
+     "verify_20": 1,
+     "attempts_rotation": 90,
+     "success_rotation": 0.9889,
+     "success_common": 0.9889,
+     "success_overall": 0.9912,
+     "success_transition": 0.9836,
+     "connect_fail_rotation": 0,
+     "outage_s": 0.504,
+     "outage_lower_s": 0.0,
+     "episodes": 1,
+     "first_fail_s": 30.221,
+     "recovered_s": 30.725
+    }
+   },
+   "total_rotation": {
+    "attempts": 269,
+    "tls_verified": 188,
+    "tls_verify_error": 81,
+    "verify_code_20": 81,
+    "ok": 188,
+    "https_ok": 188,
+    "success_rate": 0.6989
+   },
+   "total_common": {
+    "attempts": 269,
+    "tls_verified": 188,
+    "tls_verify_error": 81,
+    "verify_code_20": 81,
+    "ok": 188,
+    "https_ok": 188,
+    "success_rate": 0.6989
+   },
+   "completion_s": 30.25,
+   "end_s": 45,
+   "total_overall": {
+    "attempts": 342,
+    "tls_verified": 261,
+    "https_ok": 261,
+    "ok": 261,
+    "tls_verify_error": 81,
+    "verify_code_20": 81,
+    "success_rate": 0.7632
+   },
+   "total_transition": {
+    "attempts": 182,
+    "tls_verified": 101,
+    "tls_verify_error": 81,
+    "verify_code_20": 81,
+    "ok": 101,
+    "https_ok": 101,
+    "success_rate": 0.5549
+   },
+   "timing": {
+    "last_apply_planned_s": 30,
+    "server_switch_planned_s": [
+     30
+    ],
+    "completion_minus_last_apply_planned_s": 0.25,
+    "configured_window_s": 45,
+    "state_change_operations": {
+     "client.trust_file_set": 3,
+     "client.restart": 1,
+     "server.switch_cert": 1
+    },
+    "state_change_operation_count": 5,
+    "state_change_command_total_ms": 700.0,
+    "client_applies": 3,
+    "client_restarts": 1,
+    "gate_planned_s": null,
+    "gate_confirmed_after_s": null,
+    "diagnostics": 6,
+    "diagnostic_command_total_ms": 957.6
+   },
+   "max_late_ms": 140.4,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 0,
+    "client-c": 0
+   }
+  },
+  {
+   "run_id": "20261213T164314-e2-dual-trust",
+   "scenario": "e2-dual-trust",
+   "included": true,
+   "clients": {
+    "client-a": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 170,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    },
+    "client-b": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 169,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    },
+    "client-c": {
+     "failed_rotation": 0,
+     "verify_20": 0,
+     "attempts_rotation": 170,
+     "success_rotation": 1.0,
+     "success_common": 1.0,
+     "success_overall": 1.0,
+     "success_transition": 1.0,
+     "connect_fail_rotation": 0,
+     "outage_s": 0,
+     "outage_lower_s": 0,
+     "episodes": 0,
+     "first_fail_s": null,
+     "recovered_s": null
+    }
+   },
+   "total_rotation": {
+    "attempts": 509,
+    "tls_verified": 509,
+    "https_ok": 509,
+    "ok": 509,
+    "success_rate": 1.0
+   },
+   "total_common": {
+    "attempts": 270,
+    "tls_verified": 270,
+    "https_ok": 270,
+    "ok": 270,
+    "success_rate": 1.0
+   },
+   "completion_s": 70.611,
+   "end_s": 85,
+   "total_overall": {
+    "attempts": 583,
+    "tls_verified": 583,
+    "https_ok": 583,
+    "ok": 583,
+    "success_rate": 1.0
+   },
+   "total_transition": {
+    "attempts": 423,
+    "tls_verified": 423,
+    "https_ok": 423,
+    "ok": 423,
+    "success_rate": 1.0
+   },
+   "timing": {
+    "last_apply_planned_s": 70,
+    "server_switch_planned_s": [
+     36
+    ],
+    "completion_minus_last_apply_planned_s": 0.611,
+    "configured_window_s": 85,
+    "state_change_operations": {
+     "client.trust_file_set": 6,
+     "client.restart": 2,
+     "server.switch_cert": 1
+    },
+    "state_change_operation_count": 9,
+    "state_change_command_total_ms": 2098.1,
+    "client_applies": 6,
+    "client_restarts": 2,
+    "gate_planned_s": 31,
+    "gate_confirmed_after_s": 2.254,
+    "diagnostics": 9,
+    "diagnostic_command_total_ms": 1439.1
+   },
+   "max_late_ms": 0.1,
+   "file_ne_runtime": {
+    "client-a": 0,
+    "client-b": 0,
+    "client-c": 0
+   }
+  }
+ ],
+ "aggregates": {
+  "e1-bigbang": {
+   "runs": [
+    "20261213T163225-e1-bigbang",
+    "20261213T163638-e1-bigbang",
+    "20261213T164053-e1-bigbang"
+   ],
+   "completion_s": {
+    "n": 3,
+    "min": 30.161,
+    "max": 30.203,
+    "mean": 30.178,
+    "stdev": 0.022
+   },
+   "rotation_attempts": {
+    "n": 3,
+    "min": 269,
+    "max": 270,
+    "mean": 269.667,
+    "stdev": 0.577
+   },
+   "rotation_failed": {
+    "n": 3,
+    "min": 101,
+    "max": 101,
+    "mean": 101.0,
+    "stdev": 0.0
+   },
+   "rotation_verify_errors": {
+    "n": 3,
+    "min": 101,
+    "max": 101,
+    "mean": 101.0,
+    "stdev": 0.0
+   },
+   "rotation_connect_fail": {
+    "n": 3,
+    "min": 0,
+    "max": 0,
+    "mean": 0.0,
+    "stdev": 0.0
+   },
+   "rotation_success_rate": {
+    "n": 3,
+    "min": 0.6245,
+    "max": 0.6259,
+    "mean": 0.625,
+    "stdev": 0.001
+   },
+   "common_success_rate": {
+    "n": 3,
+    "min": 0.6245,
+    "max": 0.6259,
+    "mean": 0.625,
+    "stdev": 0.001
+   },
+   "overall_attempts": {
+    "n": 3,
+    "min": 344,
+    "max": 344,
+    "mean": 344.0,
+    "stdev": 0.0
+   },
+   "overall_success_rate": {
+    "n": 3,
+    "min": 0.7064,
+    "max": 0.7064,
+    "mean": 0.706,
+    "stdev": 0.0
+   },
+   "transition_attempts": {
+    "n": 3,
+    "min": 180,
+    "max": 182,
+    "mean": 181.0,
+    "stdev": 1.0
+   },
+   "transition_failed": {
+    "n": 3,
+    "min": 101,
+    "max": 101,
+    "mean": 101.0,
+    "stdev": 0.0
+   },
+   "transition_success_rate": {
+    "n": 3,
+    "min": 0.4389,
+    "max": 0.4451,
+    "mean": 0.442,
+    "stdev": 0.003
+   },
+   "timing": {
+    "completion_minus_last_apply_planned_s": {
+     "n": 3,
+     "min": 0.161,
+     "max": 0.203,
+     "mean": 0.178,
+     "stdev": 0.022
+    },
+    "state_change_operation_count": {
+     "n": 3,
+     "min": 5,
+     "max": 5,
+     "mean": 5.0,
+     "stdev": 0.0
+    },
+    "state_change_command_total_ms": {
+     "n": 3,
+     "min": 1141.1,
+     "max": 1179.8,
+     "mean": 1162.933,
+     "stdev": 19.822
+    },
+    "gate_confirmed_after_s": null,
+    "diagnostics": {
+     "n": 3,
+     "min": 6,
+     "max": 6,
+     "mean": 6.0,
+     "stdev": 0.0
+    },
+    "diagnostic_command_total_ms": {
+     "n": 3,
+     "min": 926.4,
+     "max": 954.7,
+     "mean": 941.9,
+     "stdev": 14.342
+    }
+   },
+   "clients": {
+    "client-a": {
+     "failed_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 1,
+      "mean": 0.333,
+      "stdev": 0.577
+     },
+     "verify_20": {
+      "n": 3,
+      "min": 0,
+      "max": 1,
+      "mean": 0.333,
+      "stdev": 0.577
+     },
+     "connect_fail_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_s": {
+      "n": 3,
+      "min": 0,
+      "max": 0.501,
+      "mean": 0.167,
+      "stdev": 0.289
+     },
+     "outage_lower_s": {
+      "n": 3,
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "first_fail_s": {
+      "n": 1,
+      "min": 0.155,
+      "max": 0.155,
+      "mean": 0.155,
+      "stdev": null
+     },
+     "recovered_s": {
+      "n": 1,
+      "min": 0.656,
+      "max": 0.656,
+      "mean": 0.656,
+      "stdev": null
+     },
+     "success_rotation": {
+      "n": 3,
+      "min": 0.9889,
+      "max": 1.0,
+      "mean": 0.996,
+      "stdev": 0.006
+     },
+     "success_common": {
+      "n": 3,
+      "min": 0.9889,
+      "max": 1.0,
+      "mean": 0.996,
+      "stdev": 0.006
+     },
+     "success_overall": {
+      "n": 3,
+      "min": 0.9913,
+      "max": 1.0,
+      "mean": 0.997,
+      "stdev": 0.005
+     },
+     "success_transition": {
+      "n": 3,
+      "min": 0.9836,
+      "max": 1.0,
+      "mean": 0.995,
+      "stdev": 0.009
+     },
+     "episodes": {
+      "n": 3,
+      "min": 0,
+      "max": 1,
+      "mean": 0.333,
+      "stdev": 0.577
+     }
+    },
+    "client-b": {
+     "failed_rotation": {
+      "n": 3,
+      "min": 40,
+      "max": 41,
+      "mean": 40.667,
+      "stdev": 0.577
+     },
+     "verify_20": {
+      "n": 3,
+      "min": 40,
+      "max": 41,
+      "mean": 40.667,
+      "stdev": 0.577
+     },
+     "connect_fail_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_s": {
+      "n": 3,
+      "min": 20.324,
+      "max": 20.838,
+      "mean": 20.665,
+      "stdev": 0.296
+     },
+     "outage_lower_s": {
+      "n": 3,
+      "min": 19.496,
+      "max": 20.0,
+      "mean": 19.831,
+      "stdev": 0.29
+     },
+     "first_fail_s": {
+      "n": 3,
+      "min": 0.159,
+      "max": 0.652,
+      "mean": 0.337,
+      "stdev": 0.274
+     },
+     "recovered_s": {
+      "n": 3,
+      "min": 20.976,
+      "max": 21.037,
+      "mean": 21.002,
+      "stdev": 0.031
+     },
+     "success_rotation": {
+      "n": 3,
+      "min": 0.5393,
+      "max": 0.5556,
+      "mean": 0.546,
+      "stdev": 0.008
+     },
+     "success_common": {
+      "n": 3,
+      "min": 0.5393,
+      "max": 0.5556,
+      "mean": 0.546,
+      "stdev": 0.008
+     },
+     "success_overall": {
+      "n": 3,
+      "min": 0.6404,
+      "max": 0.6491,
+      "mean": 0.643,
+      "stdev": 0.005
+     },
+     "success_transition": {
+      "n": 3,
+      "min": 0.3167,
+      "max": 0.3333,
+      "mean": 0.322,
+      "stdev": 0.01
+     },
+     "episodes": {
+      "n": 3,
+      "min": 1,
+      "max": 1,
+      "mean": 1.0,
+      "stdev": 0.0
+     }
+    },
+    "client-c": {
+     "failed_rotation": {
+      "n": 3,
+      "min": 60,
+      "max": 60,
+      "mean": 60.0,
+      "stdev": 0.0
+     },
+     "verify_20": {
+      "n": 3,
+      "min": 60,
+      "max": 60,
+      "mean": 60.0,
+      "stdev": 0.0
+     },
+     "connect_fail_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_s": {
+      "n": 3,
+      "min": 30.0,
+      "max": 30.004,
+      "mean": 30.002,
+      "stdev": 0.002
+     },
+     "outage_lower_s": {
+      "n": 3,
+      "min": 29.499,
+      "max": 29.502,
+      "mean": 29.501,
+      "stdev": 0.002
+     },
+     "first_fail_s": {
+      "n": 3,
+      "min": 0.16,
+      "max": 0.199,
+      "mean": 0.176,
+      "stdev": 0.021
+     },
+     "recovered_s": {
+      "n": 3,
+      "min": 30.161,
+      "max": 30.203,
+      "mean": 30.178,
+      "stdev": 0.022
+     },
+     "success_rotation": {
+      "n": 3,
+      "min": 0.3333,
+      "max": 0.3333,
+      "mean": 0.333,
+      "stdev": 0.0
+     },
+     "success_common": {
+      "n": 3,
+      "min": 0.3333,
+      "max": 0.3333,
+      "mean": 0.333,
+      "stdev": 0.0
+     },
+     "success_overall": {
+      "n": 3,
+      "min": 0.4783,
+      "max": 0.4783,
+      "mean": 0.478,
+      "stdev": 0.0
+     },
+     "success_transition": {
+      "n": 3,
+      "min": 0.0,
+      "max": 0.0164,
+      "mean": 0.011,
+      "stdev": 0.009
+     },
+     "episodes": {
+      "n": 3,
+      "min": 1,
+      "max": 1,
+      "mean": 1.0,
+      "stdev": 0.0
+     }
+    }
+   }
+  },
+  "e1-clients-first": {
+   "runs": [
+    "20261213T163337-e1-clients-first",
+    "20261213T163749-e1-clients-first",
+    "20261213T164204-e1-clients-first"
+   ],
+   "completion_s": {
+    "n": 3,
+    "min": 30.25,
+    "max": 30.597,
+    "mean": 30.441,
+    "stdev": 0.176
+   },
+   "rotation_attempts": {
+    "n": 3,
+    "min": 269,
+    "max": 270,
+    "mean": 269.667,
+    "stdev": 0.577
+   },
+   "rotation_failed": {
+    "n": 3,
+    "min": 80,
+    "max": 81,
+    "mean": 80.667,
+    "stdev": 0.577
+   },
+   "rotation_verify_errors": {
+    "n": 3,
+    "min": 80,
+    "max": 81,
+    "mean": 80.667,
+    "stdev": 0.577
+   },
+   "rotation_connect_fail": {
+    "n": 3,
+    "min": 0,
+    "max": 0,
+    "mean": 0.0,
+    "stdev": 0.0
+   },
+   "rotation_success_rate": {
+    "n": 3,
+    "min": 0.6989,
+    "max": 0.7037,
+    "mean": 0.701,
+    "stdev": 0.003
+   },
+   "common_success_rate": {
+    "n": 3,
+    "min": 0.6989,
+    "max": 0.7037,
+    "mean": 0.701,
+    "stdev": 0.003
+   },
+   "overall_attempts": {
+    "n": 3,
+    "min": 342,
+    "max": 344,
+    "mean": 343.333,
+    "stdev": 1.155
+   },
+   "overall_success_rate": {
+    "n": 3,
+    "min": 0.7632,
+    "max": 0.7674,
+    "mean": 0.765,
+    "stdev": 0.002
+   },
+   "transition_attempts": {
+    "n": 3,
+    "min": 182,
+    "max": 184,
+    "mean": 183.0,
+    "stdev": 1.0
+   },
+   "transition_failed": {
+    "n": 3,
+    "min": 80,
+    "max": 81,
+    "mean": 80.667,
+    "stdev": 0.577
+   },
+   "transition_success_rate": {
+    "n": 3,
+    "min": 0.5549,
+    "max": 0.5652,
+    "mean": 0.559,
+    "stdev": 0.005
+   },
+   "timing": {
+    "completion_minus_last_apply_planned_s": {
+     "n": 3,
+     "min": 0.25,
+     "max": 0.597,
+     "mean": 0.441,
+     "stdev": 0.176
+    },
+    "state_change_operation_count": {
+     "n": 3,
+     "min": 5,
+     "max": 5,
+     "mean": 5.0,
+     "stdev": 0.0
+    },
+    "state_change_command_total_ms": {
+     "n": 3,
+     "min": 700.0,
+     "max": 1164.5,
+     "mean": 1004.067,
+     "stdev": 263.463
+    },
+    "gate_confirmed_after_s": null,
+    "diagnostics": {
+     "n": 3,
+     "min": 6,
+     "max": 6,
+     "mean": 6.0,
+     "stdev": 0.0
+    },
+    "diagnostic_command_total_ms": {
+     "n": 3,
+     "min": 957.6,
+     "max": 1004.0,
+     "mean": 982.8,
+     "stdev": 23.457
+    }
+   },
+   "clients": {
+    "client-a": {
+     "failed_rotation": {
+      "n": 3,
+      "min": 60,
+      "max": 61,
+      "mean": 60.667,
+      "stdev": 0.577
+     },
+     "verify_20": {
+      "n": 3,
+      "min": 60,
+      "max": 61,
+      "mean": 60.667,
+      "stdev": 0.577
+     },
+     "connect_fail_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_s": {
+      "n": 3,
+      "min": 29.995,
+      "max": 30.51,
+      "mean": 30.336,
+      "stdev": 0.295
+     },
+     "outage_lower_s": {
+      "n": 3,
+      "min": 29.496,
+      "max": 30.009,
+      "mean": 29.834,
+      "stdev": 0.293
+     },
+     "first_fail_s": {
+      "n": 3,
+      "min": 0.107,
+      "max": 0.254,
+      "mean": 0.168,
+      "stdev": 0.076
+     },
+     "recovered_s": {
+      "n": 3,
+      "min": 30.249,
+      "max": 30.648,
+      "mean": 30.505,
+      "stdev": 0.222
+     },
+     "success_rotation": {
+      "n": 3,
+      "min": 0.3222,
+      "max": 0.3333,
+      "mean": 0.326,
+      "stdev": 0.006
+     },
+     "success_common": {
+      "n": 3,
+      "min": 0.3222,
+      "max": 0.3333,
+      "mean": 0.326,
+      "stdev": 0.006
+     },
+     "success_overall": {
+      "n": 3,
+      "min": 0.4696,
+      "max": 0.4737,
+      "mean": 0.471,
+      "stdev": 0.002
+     },
+     "success_transition": {
+      "n": 3,
+      "min": 0.0,
+      "max": 0.0164,
+      "mean": 0.005,
+      "stdev": 0.009
+     },
+     "episodes": {
+      "n": 3,
+      "min": 1,
+      "max": 1,
+      "mean": 1.0,
+      "stdev": 0.0
+     }
+    },
+    "client-b": {
+     "failed_rotation": {
+      "n": 3,
+      "min": 19,
+      "max": 20,
+      "mean": 19.333,
+      "stdev": 0.577
+     },
+     "verify_20": {
+      "n": 3,
+      "min": 19,
+      "max": 20,
+      "mean": 19.333,
+      "stdev": 0.577
+     },
+     "connect_fail_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_s": {
+      "n": 3,
+      "min": 9.503,
+      "max": 10.001,
+      "mean": 9.67,
+      "stdev": 0.287
+     },
+     "outage_lower_s": {
+      "n": 3,
+      "min": 9.002,
+      "max": 9.505,
+      "mean": 9.171,
+      "stdev": 0.289
+     },
+     "first_fail_s": {
+      "n": 3,
+      "min": 20.522,
+      "max": 20.977,
+      "mean": 20.822,
+      "stdev": 0.26
+     },
+     "recovered_s": {
+      "n": 3,
+      "min": 30.47,
+      "max": 30.523,
+      "mean": 30.492,
+      "stdev": 0.028
+     },
+     "success_rotation": {
+      "n": 3,
+      "min": 0.7753,
+      "max": 0.7889,
+      "mean": 0.784,
+      "stdev": 0.008
+     },
+     "success_common": {
+      "n": 3,
+      "min": 0.7753,
+      "max": 0.7889,
+      "mean": 0.784,
+      "stdev": 0.008
+     },
+     "success_overall": {
+      "n": 3,
+      "min": 0.8246,
+      "max": 0.8333,
+      "mean": 0.83,
+      "stdev": 0.005
+     },
+     "success_transition": {
+      "n": 3,
+      "min": 0.6667,
+      "max": 0.6885,
+      "mean": 0.681,
+      "stdev": 0.013
+     },
+     "episodes": {
+      "n": 3,
+      "min": 1,
+      "max": 1,
+      "mean": 1.0,
+      "stdev": 0.0
+     }
+    },
+    "client-c": {
+     "failed_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 1,
+      "mean": 0.667,
+      "stdev": 0.577
+     },
+     "verify_20": {
+      "n": 3,
+      "min": 0,
+      "max": 1,
+      "mean": 0.667,
+      "stdev": 0.577
+     },
+     "connect_fail_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_s": {
+      "n": 3,
+      "min": 0,
+      "max": 0.504,
+      "mean": 0.334,
+      "stdev": 0.29
+     },
+     "outage_lower_s": {
+      "n": 3,
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "first_fail_s": {
+      "n": 2,
+      "min": 30.156,
+      "max": 30.221,
+      "mean": 30.188,
+      "stdev": 0.046
+     },
+     "recovered_s": {
+      "n": 2,
+      "min": 30.655,
+      "max": 30.725,
+      "mean": 30.69,
+      "stdev": 0.049
+     },
+     "success_rotation": {
+      "n": 3,
+      "min": 0.9889,
+      "max": 1.0,
+      "mean": 0.993,
+      "stdev": 0.006
+     },
+     "success_common": {
+      "n": 3,
+      "min": 0.9889,
+      "max": 1.0,
+      "mean": 0.993,
+      "stdev": 0.006
+     },
+     "success_overall": {
+      "n": 3,
+      "min": 0.9912,
+      "max": 1.0,
+      "mean": 0.994,
+      "stdev": 0.005
+     },
+     "success_transition": {
+      "n": 3,
+      "min": 0.9836,
+      "max": 1.0,
+      "mean": 0.989,
+      "stdev": 0.009
+     },
+     "episodes": {
+      "n": 3,
+      "min": 0,
+      "max": 1,
+      "mean": 0.667,
+      "stdev": 0.577
+     }
+    }
+   }
+  },
+  "e2-dual-trust": {
+   "runs": [
+    "20261213T163447-e2-dual-trust",
+    "20261213T163901-e2-dual-trust",
+    "20261213T164314-e2-dual-trust"
+   ],
+   "completion_s": {
+    "n": 3,
+    "min": 70.185,
+    "max": 70.611,
+    "mean": 70.332,
+    "stdev": 0.242
+   },
+   "rotation_attempts": {
+    "n": 3,
+    "min": 509,
+    "max": 509,
+    "mean": 509.0,
+    "stdev": 0.0
+   },
+   "rotation_failed": {
+    "n": 3,
+    "min": 0,
+    "max": 0,
+    "mean": 0.0,
+    "stdev": 0.0
+   },
+   "rotation_verify_errors": {
+    "n": 3,
+    "min": 0,
+    "max": 0,
+    "mean": 0.0,
+    "stdev": 0.0
+   },
+   "rotation_connect_fail": {
+    "n": 3,
+    "min": 0,
+    "max": 0,
+    "mean": 0.0,
+    "stdev": 0.0
+   },
+   "rotation_success_rate": {
+    "n": 3,
+    "min": 1.0,
+    "max": 1.0,
+    "mean": 1.0,
+    "stdev": 0.0
+   },
+   "common_success_rate": {
+    "n": 3,
+    "min": 1.0,
+    "max": 1.0,
+    "mean": 1.0,
+    "stdev": 0.0
+   },
+   "overall_attempts": {
+    "n": 3,
+    "min": 583,
+    "max": 583,
+    "mean": 583.0,
+    "stdev": 0.0
+   },
+   "overall_success_rate": {
+    "n": 3,
+    "min": 1.0,
+    "max": 1.0,
+    "mean": 1.0,
+    "stdev": 0.0
+   },
+   "transition_attempts": {
+    "n": 3,
+    "min": 420,
+    "max": 423,
+    "mean": 421.333,
+    "stdev": 1.528
+   },
+   "transition_failed": {
+    "n": 3,
+    "min": 0,
+    "max": 0,
+    "mean": 0.0,
+    "stdev": 0.0
+   },
+   "transition_success_rate": {
+    "n": 3,
+    "min": 1.0,
+    "max": 1.0,
+    "mean": 1.0,
+    "stdev": 0.0
+   },
+   "timing": {
+    "completion_minus_last_apply_planned_s": {
+     "n": 3,
+     "min": 0.185,
+     "max": 0.611,
+     "mean": 0.332,
+     "stdev": 0.242
+    },
+    "state_change_operation_count": {
+     "n": 3,
+     "min": 9,
+     "max": 9,
+     "mean": 9.0,
+     "stdev": 0.0
+    },
+    "state_change_command_total_ms": {
+     "n": 3,
+     "min": 2098.1,
+     "max": 2176.1,
+     "mean": 2144.3,
+     "stdev": 40.945
+    },
+    "gate_confirmed_after_s": {
+     "n": 3,
+     "min": 1.516,
+     "max": 2.254,
+     "mean": 2.007,
+     "stdev": 0.425
+    },
+    "diagnostics": {
+     "n": 3,
+     "min": 9,
+     "max": 9,
+     "mean": 9.0,
+     "stdev": 0.0
+    },
+    "diagnostic_command_total_ms": {
+     "n": 3,
+     "min": 1429.8,
+     "max": 1439.4,
+     "mean": 1436.1,
+     "stdev": 5.458
+    }
+   },
+   "clients": {
+    "client-a": {
+     "failed_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "verify_20": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "connect_fail_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_s": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_lower_s": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "first_fail_s": null,
+     "recovered_s": null,
+     "success_rotation": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "success_common": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "success_overall": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "success_transition": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "episodes": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     }
+    },
+    "client-b": {
+     "failed_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "verify_20": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "connect_fail_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_s": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_lower_s": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "first_fail_s": null,
+     "recovered_s": null,
+     "success_rotation": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "success_common": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "success_overall": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "success_transition": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "episodes": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     }
+    },
+    "client-c": {
+     "failed_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "verify_20": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "connect_fail_rotation": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_s": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "outage_lower_s": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     },
+     "first_fail_s": null,
+     "recovered_s": null,
+     "success_rotation": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "success_common": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "success_overall": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "success_transition": {
+      "n": 3,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "stdev": 0.0
+     },
+     "episodes": {
+      "n": 3,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "stdev": 0.0
+     }
+    }
+   }
+  }
+ }
+}

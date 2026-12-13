@@ -1,4 +1,4 @@
-# Baseline result (20261213T161004)
+# Baseline result (20261213T164631)
 
 Server certificate x client trust store, one HTTPS request per condition.
 PASS = TLS handshake with chain + hostname verification succeeded and HTTP 200 was received.
@@ -16,7 +16,7 @@ Mismatches: 0 / 6
 
 ## Environment
 ```
-date        : 2026-12-13 16:10:07 KST
+date        : 2026-12-13 16:46:35 KST
 docker      : 29.2.1 linux/arm64
 compose     : 5.0.2
 nginx       : nginx version: nginx/1.30.9

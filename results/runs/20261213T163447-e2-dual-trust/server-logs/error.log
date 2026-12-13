@@ -1,0 +1,22 @@
+2026/12/13 07:35:11 [info] 4904#4904: *2922 client closed connection while waiting for request, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:35:11 [info] 4904#4904: *2924 client closed connection while waiting for request, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:35:12 [info] 4904#4904: *2925 client closed connection while waiting for request, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:35:45 [info] 4904#4904: *3140 client closed connection while waiting for request, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:35:45 [info] 4904#4904: *3143 client closed connection while waiting for request, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:35:45 [info] 4904#4904: *3145 client closed connection while waiting for request, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:35:48 [notice] 1#1: signal 1 (SIGHUP) received from 5072, reconfiguring
+2026/12/13 07:35:48 [notice] 1#1: reconfiguring
+2026/12/13 07:35:48 [notice] 1#1: using the "epoll" event method
+2026/12/13 07:35:48 [notice] 1#1: start worker processes
+2026/12/13 07:35:48 [notice] 1#1: start worker process 5074
+2026/12/13 07:35:48 [notice] 4904#4904: gracefully shutting down
+2026/12/13 07:35:48 [notice] 4904#4904: exiting
+2026/12/13 07:35:48 [notice] 1#1: signal 17 (SIGCHLD) received from 4904
+2026/12/13 07:35:48 [notice] 1#1: worker process 4904 exited with code 0
+2026/12/13 07:35:48 [notice] 1#1: signal 29 (SIGIO) received
+2026/12/13 07:35:50 [info] 5074#5074: *3177 client closed connection while waiting for request, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:35:50 [info] 5074#5074: *3179 client closed connection while waiting for request, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:35:50 [info] 5074#5074: *3180 client closed connection while waiting for request, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:36:32 [info] 5074#5074: *3451 client closed connection while waiting for request, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:36:32 [info] 5074#5074: *3453 client closed connection while waiting for request, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:36:32 [info] 5074#5074: *3456 client closed connection while waiting for request, client: 10.203.77.13, server: 0.0.0.0:443

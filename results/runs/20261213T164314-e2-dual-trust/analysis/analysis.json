@@ -1,0 +1,88 @@
+{
+ "framework_validation": null,
+ "run_valid": true,
+ "restore_verified": true,
+ "classification_checks_ok": null,
+ "failed_commands": [],
+ "server_log_correlation": {
+  "access_lines": 583,
+  "requests_with_http_response": 583,
+  "of_which_exactly_one_access_line": 583,
+  "requests_without_http_response": 0,
+  "of_which_with_access_line": 0,
+  "access_lines_not_in_requests": 0,
+  "of_which_classification_checks": 0,
+  "unknown_ca_reconciliation": {
+   "client-a": {
+    "error_log_unknown_ca": 0,
+    "client_side_verify_failures": 0,
+    "reconciled": true
+   },
+   "client-b": {
+    "error_log_unknown_ca": 0,
+    "client_side_verify_failures": 0,
+    "reconciled": true
+   },
+   "client-c": {
+    "error_log_unknown_ca": 0,
+    "client_side_verify_failures": 0,
+    "reconciled": true
+   }
+  }
+ },
+ "quality": {
+  "client-a": {
+   "requests": 195,
+   "span_s": 97.0,
+   "effective_rate_hz": 2.0,
+   "missed_ticks": 0,
+   "gaps_over_2x_interval": 0,
+   "max_gap_ms": 512.4,
+   "processes": 1,
+   "null_runtime_trust": 0,
+   "outcomes": {
+    "ok": 195
+   }
+  },
+  "client-b": {
+   "requests": 193,
+   "span_s": 96.7,
+   "effective_rate_hz": 1.985,
+   "missed_ticks": 0,
+   "gaps_over_2x_interval": 0,
+   "max_gap_ms": 848.5,
+   "processes": 3,
+   "null_runtime_trust": 0,
+   "outcomes": {
+    "ok": 193
+   }
+  },
+  "client-c": {
+   "requests": 195,
+   "span_s": 97.0,
+   "effective_rate_hz": 2.0,
+   "missed_ticks": 0,
+   "gaps_over_2x_interval": 0,
+   "max_gap_ms": 527.0,
+   "processes": 1,
+   "null_runtime_trust": 0,
+   "outcomes": {
+    "ok": 195
+   }
+  }
+ },
+ "error_log_by_client": {
+  "client-a": {
+   "client_closed": 4
+  },
+  "client-b": {
+   "client_closed": 4
+  },
+  "client-c": {
+   "client_closed": 4
+  },
+  "-": {
+   "other": 10
+  }
+ }
+}

@@ -1,0 +1,765 @@
+diff --git a/Makefile b/Makefile
+index 1c3184c..c5b0d65 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,4 +1,4 @@
+-.PHONY: help pki rebuild verify inspect clean up down ps baseline safety tls-check measure-check clock
++.PHONY: help pki rebuild verify inspect clean up down ps baseline safety tls-check measure-check clock e1 e1-order e2 phase3b-compare
+ 
+ help:
+ 	@echo "make pki      - build OLD + NEW hierarchies, trust bundles, then verify"
+@@ -18,6 +18,10 @@ help:
+ 	@echo "Phase 3A (measurement framework):"
+ 	@echo "make measure-check - framework validation scenario (results/runs/<run_id>/)"
+ 	@echo "make clock         - measure host <-> Docker VM clock offset"
++	@echo ""
++	@echo "Phase 3B (E1/E2, docs/13):"
++	@echo "make e1 | e1-order | e2   - one run of E1 Big Bang / E1' clients-first / E2 Dual Trust"
++	@echo "make phase3b-compare      - compare all E1/E2 runs -> results/phase3b/comparison.md"
+ 
+ pki:
+ 	@./scripts/init-pki.sh
+@@ -63,3 +67,16 @@ measure-check:
+ 
+ clock:
+ 	@python3 -B experiments/framework/labctl.py clock
++
++# ---- Phase 3B: E1 / E2 (docs/13) ----
++e1:
++	@python3 -B experiments/framework/labctl.py run e1-bigbang
++
++e1-order:
++	@python3 -B experiments/framework/labctl.py run e1-clients-first
++
++e2:
++	@python3 -B experiments/framework/labctl.py run e2-dual-trust
++
++phase3b-compare:
++	@python3 -B experiments/framework/labctl.py compare --out results/phase3b $$(ls -d results/runs/*-e1-* results/runs/*-e2-* 2>/dev/null)
+diff --git a/experiments/framework/analyze.py b/experiments/framework/analyze.py
+index 2636015..d062ccf 100644
+--- a/experiments/framework/analyze.py
++++ b/experiments/framework/analyze.py
+@@ -277,6 +277,13 @@ def analyze(run_dir, scenario):
+     checks_ok = all(c["match"] for c in checks) if checks else None
+     cmd_fail = [e for e in runner if e.get("command") and e["command"]["exit_code"] != 0]
+     all_ok = restore_ok and all(validation) and (checks_ok is not False) and not cmd_fail
++    rot = None
++    if scenario.get("rotation"):
++        rot = rotation_analysis(meta, runner, reqs, by_client, access, diags, scenario, phase_rows,
++                                cmd_fail, restore_ok)
++        all_ok = rot["valid"]
++        with open(os.path.join(A, "rotation.json"), "w") as f:
++            json.dump(rot, f, indent=1, ensure_ascii=False)
+ 
+     # ---- summary ---------------------------------------------------------------
+     L = []
+@@ -290,9 +297,15 @@ def analyze(run_dir, scenario):
+     w(f"- clock offset (vm − host): start {cs0.get('offset_ns', 0)/1e6:+.3f} ms ± {cs0.get('uncertainty_ms', 0):.3f}, "
+       f"end {cs1.get('offset_ns', 0)/1e6:+.3f} ms ± {cs1.get('uncertainty_ms', 0):.3f}")
+     w(f"- restore verified by observation: **{restore_ok}**; failed runner commands: {len(cmd_fail)}")
+-    w(f"- **framework validation: {'PASS' if all_ok else 'FAIL'}** "
+-      f"({sum(validation)}/{len(validation)} phase×client checks, "
+-      f"classification checks {sum(1 for c in checks if c['match'])}/{len(checks)})\n")
++    if rot is None:
++        w(f"- **framework validation: {'PASS' if all_ok else 'FAIL'}** "
++          f"({sum(validation)}/{len(validation)} phase×client checks, "
++          f"classification checks {sum(1 for c in checks if c['match'])}/{len(checks)})\n")
++    else:
++        w(f"- **run validity: {'VALID' if all_ok else 'INVALID'}** (S0 precondition "
++          f"{sum(validation)}/{len(validation)}; validity is not a hypothesis result)\n")
++        L.extend(rotation_summary(rot))
++        w("")
+ 
+     w("## Phase × client (steady state = requests starting ≥ settle time after phase begin)\n")
+     w("| phase | client | n (steady) | expected | steady outcomes | file==runtime (steady) | pass |")
+@@ -360,9 +373,342 @@ def analyze(run_dir, scenario):
+     with open(os.path.join(A, "summary.md"), "w") as f:
+         f.write("\n".join(L) + "\n")
+     with open(os.path.join(A, "analysis.json"), "w") as f:
+-        json.dump({"framework_validation": all_ok, "restore_verified": restore_ok,
++        json.dump({"framework_validation": all_ok if rot is None else None,
++                   "run_valid": all_ok if rot is not None else None, "restore_verified": restore_ok,
+                    "classification_checks_ok": checks_ok, "failed_commands": [e["event_id"] for e in cmd_fail],
+                    "server_log_correlation": corr, "quality": quality,
+                    "error_log_by_client": {k: dict(v) for k, v in err_by_client.items()}},
+                   f, indent=1, ensure_ascii=False)
+     return 0 if all_ok else 1
++
++
++# =================================================================== Phase 3B
++# Rotation metrics (E1 / E1' / E2). Definitions: docs/13 §5. Only the S0
++# precondition and run-validity conditions are checked here; hypotheses are
++# compared in the results document, never inside the analysis.
++CONNECT_FAIL = ("connect_error", "timeout", "tls_error")
++MAX_LATE_MS = 500
++
++
++def window_metrics(rs):
++    out = Counter()
++    for r in rs:
++        out["attempts"] += 1
++        out["tls_verified"] += 1 if r["tls"].get("verified") else 0
++        if r["outcome"] == "tls_verify_error":
++            out["tls_verify_error"] += 1
++            out[f"verify_code_{r['tls'].get('verify_code')}"] += 1
++        st = r["http"].get("status")
++        if st is not None:
++            out["https_ok" if 200 <= st < 300 else "http_error"] += 1
++        if r["outcome"] in CONNECT_FAIL:
++            out["connect_fail"] += 1
++        if r["outcome"] == "client_error":
++            out["client_error"] += 1
++        out["ok"] += 1 if r["outcome"] == "ok" else 0
++    d = dict(out)
++    d["success_rate"] = round(out["ok"] / out["attempts"], 4) if out["attempts"] else None
++    return d
++
++
++def episodes_for(rs, t0):
++    """Maximal runs of non-ok requests. duration = first fail -> first ok after
++    (docs/07 §5); lower bound = first fail -> last fail."""
++    eps, cur = [], None
++    for r in rs:
++        if r["outcome"] != "ok":
++            if cur is None:
++                cur = {"first_fail_ns": r["ts_start_ns"], "outcomes": Counter(), "n": 0}
++            cur["last_fail_ns"] = r["ts_start_ns"]
++            cur["n"] += 1
++            cur["outcomes"][outcome_key(r)] += 1
++        elif cur is not None:
++            cur["recovered_ns"] = r["ts_start_ns"]
++            eps.append(cur)
++            cur = None
++    if cur is not None:
++        cur["recovered_ns"] = None
++        eps.append(cur)
++    out = []
++    for e in eps:
++        rec = e["recovered_ns"]
++        out.append({"first_fail_s": rel(e["first_fail_ns"], t0), "last_fail_s": rel(e["last_fail_ns"], t0),
++                    "recovered_s": rel(rec, t0), "failed_requests": e["n"],
++                    "outcomes": dict(e["outcomes"]),
++                    "duration_s": round((rec - e["first_fail_ns"]) / 1e9, 3) if rec else None,
++                    "duration_lower_s": round((e["last_fail_ns"] - e["first_fail_ns"]) / 1e9, 3),
++                    "censored": rec is None})
++    return out
++
++
++def rotation_analysis(meta, runner, reqs, by_client, access, diags, scenario, phase_rows, cmd_fail, restore_ok):
++    rot = scenario["rotation"]
++    t0e = [e for e in runner if e["action"] == "rotation.t0"]
++    reasons = []
++    if not restore_ok:
++        reasons.append("restore not verified")
++    if not t0e:
++        return {"valid": False, "reasons": reasons + ["no rotation.t0 marker"]}
++    t0 = ev_time(t0e[0])
++    end = t0 + int(rot["end_s"] * 1e9)
++    common_end = t0 + int(rot["common_window_s"] * 1e9)
++    s0 = [p for p in phase_rows if p["phase"].startswith("S0")]
++    s0_begin = next((ev_time(e) for e in runner if e["action"] == "phase.begin"
++                     and e["params"]["label"].startswith("S0")), t0)
++    if not s0 or not all(p["pass"] for p in s0):
++        reasons.append("S0 precondition (all clients ok with OLD trust) not met")
++    if cmd_fail:
++        reasons.append(f"failed commands: {[e['event_id'] for e in cmd_fail]}")
++    late = [e["schedule"]["late_ms"] for e in runner if e.get("schedule") and e["kind"] == "state_change"]
++    max_late = max(late) if late else 0.0
++    if max_late > MAX_LATE_MS:
++        reasons.append(f"schedule lateness {max_late} ms > {MAX_LATE_MS}")
++    gate_steps = [st for st in scenario["steps"] if st["do"] == "gate_runtime"]
++    gates = [e for e in runner if e["action"] in ("gate.confirmed", "gate.failed")]
++    if gate_steps and (len(gates) != len(gate_steps) or any(e["action"] == "gate.failed" for e in gates)):
++        reasons.append("runtime gate not confirmed")
++    if meta.get("aborted_steps"):
++        reasons.append("steps aborted: " + meta["aborted_steps"])
++
++    new_sha = (meta.get("bundle_sha256") or {}).get(rot["final"]["trust"])
++    windows = {"S0": (s0_begin, t0), "rotation": (t0, end), "common": (t0, common_end)}
++    for label, a, b in rot["stages"]:
++        windows[label] = (t0 + int(a * 1e9), t0 + int(b * 1e9))
++
++    per_client, final_state, l2l3, gaps, runtime_new_at = {}, {}, {}, {}, {}
++    interval_ns = 1e9 / meta["request_rate_hz"]
++    for c in CLIENTS:
++        rs = by_client[c]
++        per_client[c] = {w: window_metrics([r for r in rs if a <= r["ts_start_ns"] < b])
++                         for w, (a, b) in windows.items()}
++        per_client[c]["episodes"] = [e for e in episodes_for([r for r in rs if r["ts_start_ns"] >= s0_begin], t0)]
++        in_rot = [r for r in rs if t0 <= r["ts_start_ns"] < end]
++        mism = [r for r in in_rot if r["trust"]["file_matches_runtime"] is False]
++        l2l3[c] = {"requests_file_ne_runtime": len(mism),
++                   "times_s": [rel(r["ts_start_ns"], t0) for r in mism][:20]}
++        g = [(b["ts_start_ns"] - a["ts_start_ns"]) for a, b in zip(in_rot, in_rot[1:])]
++        big = [(rel(a["ts_start_ns"], t0), round(d / 1e9, 3)) for (a, d) in zip(in_rot, g) if d > 2 * interval_ns]
++        gaps[c] = {"gaps_over_2x_interval": big, "process_instances": len({r["process"]["instance_id"] for r in in_rot})}
++        first_new = next((r for r in rs if r["ts_start_ns"] >= t0 and
++                          ((r["trust"].get("runtime") or {}).get("sha256") == new_sha)), None)
++        runtime_new_at[c] = rel(first_new["ts_start_ns"], t0) if first_new else None
++        last = rs[-1] if rs else None
++        final_state[c] = {"runtime_is_final": bool(last and (last["trust"].get("runtime") or {}).get("sha256") == new_sha),
++                          "outcome": last and last["outcome"],
++                          "served_profile": last and last["http"].get("served_profile")}
++        if not (final_state[c]["runtime_is_final"] and final_state[c]["outcome"] == "ok"
++                and final_state[c]["served_profile"] == rot["final"]["server"]):
++            reasons.append(f"{c} final state not reached: {final_state[c]}")
++
++    total = {w: window_metrics([r for r in reqs if a <= r["ts_start_ns"] < b]) for w, (a, b) in windows.items()}
++
++    # observed server certificate: runner command vs what clients / nginx saw
++    sw = [e for e in runner if e["action"] == "server.switch_cert" and ev_time(e) >= t0]
++    acc_new = sorted(a["ts_msec"] for a in access if a.get("server_cert") == rot["final"]["server"]
++                     and a.get("ts_msec") and float(a["ts_msec"]) * 1e9 >= t0)
++    acc_old = sorted(a["ts_msec"] for a in access if a.get("server_cert") not in (None, rot["final"]["server"])
++                     and a.get("ts_msec") and float(a["ts_msec"]) * 1e9 >= t0)
++    ok_new = sorted(r["ts_start_ns"] for r in reqs if r["ts_start_ns"] >= t0 and r["outcome"] == "ok"
++                    and r["http"].get("served_profile") == rot["final"]["server"])
++    server_obs = {
++        "switch_requested_s": [rel(ev_time(e), t0) for e in sw],
++        "switch_completed_s": [rel(ev_completed(e), t0) for e in sw],
++        "access_log_first_new_s": rel(int(float(acc_new[0]) * 1e9), t0) if acc_new else None,
++        "access_log_last_old_s": rel(int(float(acc_old[-1]) * 1e9), t0) if acc_old else None,
++        "client_first_ok_served_new_s": rel(ok_new[0], t0) if ok_new else None,
++        "diag_served_leaf_issuer": [{"label": d.get("label"), "client": d["client"],
++                                     "leaf_issuer": ((d.get("served_chain") or [""])[0].split("| issuer=")[-1]
++                                                     .split(",")[0]),
++                                     "s_client_verify_code": d.get("s_client_verify_return_code"),
++                                     "trust_file_mode": d.get("trust_file_mode"),
++                                     "offline_verify_error": d.get("verify_error_code")} for d in diags]}
++    srv_new = server_obs["access_log_first_new_s"]
++    comp = [srv_new] + list(runtime_new_at.values())
++    completion = max(comp) if all(v is not None for v in comp) else None
++
++    return {"valid": not reasons, "reasons": reasons, "strategy": scenario.get("strategy"),
++            "t0_vm_ns": t0, "end_s": rot["end_s"], "common_window_s": rot["common_window_s"],
++            "windows_s": {w: [rel(a, t0), rel(b, t0)] for w, (a, b) in windows.items()},
++            "max_schedule_late_ms": max_late, "gates": [e["action"] for e in gates],
++            "total": total, "per_client": per_client, "file_ne_runtime": l2l3, "gaps": gaps,
++            "runtime_final_first_seen_s": runtime_new_at, "server_observed": server_obs,
++            "completion_s": completion, "final_state": final_state,
++            "schedule": [{"event_id": e["event_id"], "action": e["action"], "target": e.get("target"),
++                          "params": e.get("params"), "at_s": e["schedule"]["at_s"],
++                          "late_ms": e["schedule"]["late_ms"], "requested_s": rel(ev_time(e), t0),
++                          "completed_s": rel(ev_completed(e), t0),
++                          "exit_code": (e.get("command") or {}).get("exit_code")}
++                         for e in runner if e.get("schedule")]}
++
++
++def rotation_summary(rot):
++    L = []
++    w = L.append
++    w("\n## Rotation (Phase 3B, docs/13)\n")
++    w(f"- run validity: **{'VALID' if rot['valid'] else 'INVALID'}**" + ("" if rot["valid"] else f" — {rot['reasons']}"))
++    if "per_client" not in rot:
++        return L
++    w(f"- strategy `{rot['strategy']}`, window [T0, T0+{rot['end_s']} s), common window [T0, T0+{rot['common_window_s']} s)")
++    w(f"- max schedule lateness of state changes: {rot['max_schedule_late_ms']} ms; gates: {rot['gates']}")
++    w(f"- completion (server NEW seen in access log and every client's runtime = final bundle): T0+{rot['completion_s']} s")
++    so = rot["server_observed"]
++    w(f"- server switch requested at T0+{so['switch_requested_s']} s, command completed T0+{so['switch_completed_s']} s; "
++      f"access log first NEW T0+{so['access_log_first_new_s']} s, last OLD T0+{so['access_log_last_old_s']} s; "
++      f"first client success served NEW T0+{so['client_first_ok_served_new_s']} s\n")
++    w("### Schedule (planned vs actual, seconds after T0)\n")
++    w("| event | action | target | params | planned | requested | completed | late ms | exit |")
++    w("|---|---|---|---|---|---|---|---|---|")
++    for s in rot["schedule"]:
++        w(f"| {s['event_id']} | {s['action']} | {s['target']} | {json.dumps(s['params'], ensure_ascii=False)} | "
++          f"{s['at_s']} | {s['requested_s']} | {s['completed_s']} | {s['late_ms']} | {s['exit_code']} |")
++    w("\n### Requests by window (diagnostics and checks are not included)\n")
++    w("| window | client | attempts | ok | success rate | TLS verified | verify errors (codes) | HTTPS 2xx | HTTP error | connect/other TLS fail |")
++    w("|---|---|---|---|---|---|---|---|---|---|")
++    for win in rot["windows_s"]:
++        for c in list(CLIENTS) + ["ALL"]:
++            m = rot["total"][win] if c == "ALL" else rot["per_client"][c][win]
++            codes = {k[12:]: v for k, v in m.items() if k.startswith("verify_code_")}
++            w(f"| {win} | {c} | {m.get('attempts', 0)} | {m.get('ok', 0)} | {m.get('success_rate')} | "
++              f"{m.get('tls_verified', 0)} | {m.get('tls_verify_error', 0)} {codes or ''} | {m.get('https_ok', 0)} | "
++              f"{m.get('http_error', 0)} | {m.get('connect_fail', 0)} |")
++    w("\n### Outage episodes (consecutive non-ok requests; duration = first fail → first ok after)\n")
++    w("| client | first fail (T0+s) | last fail | recovered | failed requests | outcomes | duration s | lower bound s |")
++    w("|---|---|---|---|---|---|---|---|")
++    for c in CLIENTS:
++        eps = rot["per_client"][c]["episodes"]
++        if not eps:
++            w(f"| {c} | — | — | — | 0 | — | 0 | 0 |")
++        for e in eps:
++            w(f"| {c} | {e['first_fail_s']} | {e['last_fail_s']} | {e['recovered_s']} | {e['failed_requests']} | "
++              f"{e['outcomes']} | {e['duration_s']} | {e['duration_lower_s']} |")
++    w("\n### Controls\n")
++    w("| client | runtime = final bundle first seen (T0+s) | requests with file≠runtime in window | gaps > 2× interval (T0+s, s) | processes | final state |")
++    w("|---|---|---|---|---|---|")
++    for c in CLIENTS:
++        w(f"| {c} | {rot['runtime_final_first_seen_s'][c]} | {rot['file_ne_runtime'][c]['requests_file_ne_runtime']} "
++          f"{rot['file_ne_runtime'][c]['times_s'] or ''} | {rot['gaps'][c]['gaps_over_2x_interval']} | "
++          f"{rot['gaps'][c]['process_instances']} | {rot['final_state'][c]} |")
++    w("\n### OpenSSL diagnostics: served chain vs trust file\n")
++    w("| label | client | trust file | served leaf issuer | s_client verify code | offline verify error |")
++    w("|---|---|---|---|---|---|")
++    for d in so["diag_served_leaf_issuer"]:
++        w(f"| {d['label']} | {d['client']} | {d['trust_file_mode']} | {d['leaf_issuer']} | "
++          f"{d['s_client_verify_code']} | {d['offline_verify_error']} |")
++    return L
++
++
++def compare(run_dirs, out_dir):
++    """Cross-run comparison of rotation runs. Pilot-tagged and invalid runs are
++    listed but excluded from the aggregates."""
++    os.makedirs(out_dir, exist_ok=True)
++    runs = []
++    for d in run_dirs:
++        with open(os.path.join(d, "run.json")) as f:
++            meta = json.load(f)
++        p = os.path.join(d, "analysis", "rotation.json")
++        rot = json.load(open(p)) if os.path.exists(p) else {"valid": False, "reasons": ["no rotation.json"]}
++        g = meta.get("git") or {}
++        runs.append({"run_id": meta["run_id"], "scenario": meta["scenario"], "tag": meta.get("tag"),
++                     "commit": (g.get("commit") or "")[:7], "code_dirty": g.get("code_dirty"),
++                     "code_patch_sha256": (g.get("code_patch_sha256") or "")[:12] or None,
++                     "valid": rot.get("valid"), "reasons": rot.get("reasons"), "rot": rot})
++    included = [r for r in runs if r["valid"] and r["tag"] != "pilot"]
++
++    def client_row(r, c):
++        pc = r["rot"]["per_client"][c]
++        eps = [e for e in pc["episodes"] if e["first_fail_s"] is not None and 0 <= e["first_fail_s"] < r["rot"]["end_s"]]
++        return {"failed_rotation": pc["rotation"].get("attempts", 0) - pc["rotation"].get("ok", 0),
++                "verify_20": pc["rotation"].get("verify_code_20", 0),
++                "attempts_rotation": pc["rotation"].get("attempts", 0),
++                "success_rotation": pc["rotation"].get("success_rate"),
++                "success_common": pc["common"].get("success_rate"),
++                "outage_s": round(sum(e["duration_s"] or 0 for e in eps), 3),
++                "outage_lower_s": round(sum(e["duration_lower_s"] for e in eps), 3),
++                "episodes": len(eps),
++                "first_fail_s": eps[0]["first_fail_s"] if eps else None,
++                "recovered_s": eps[-1]["recovered_s"] if eps else None}
++
++    table = []
++    for r in runs:
++        if "per_client" not in r["rot"]:
++            continue
++        row = {"run_id": r["run_id"], "scenario": r["scenario"], "included": r in included,
++               "clients": {c: client_row(r, c) for c in CLIENTS},
++               "total_rotation": r["rot"]["total"]["rotation"], "total_common": r["rot"]["total"]["common"],
++               "completion_s": r["rot"]["completion_s"], "end_s": r["rot"]["end_s"],
++               "max_late_ms": r["rot"]["max_schedule_late_ms"],
++               "file_ne_runtime": {c: r["rot"]["file_ne_runtime"][c]["requests_file_ne_runtime"] for c in CLIENTS}}
++        table.append(row)
++
++    def agg(vals):
++        vals = [v for v in vals if v is not None]
++        if not vals:
++            return None
++        return {"n": len(vals), "min": min(vals), "max": max(vals), "mean": round(sum(vals) / len(vals), 3)}
++
++    aggregates = {}
++    for sc in sorted({t["scenario"] for t in table if t["included"]}):
++        rows = [t for t in table if t["included"] and t["scenario"] == sc]
++        a = {"runs": [t["run_id"] for t in rows],
++             "completion_s": agg([t["completion_s"] for t in rows]),
++             "rotation_attempts": agg([t["total_rotation"].get("attempts") for t in rows]),
++             "rotation_failed": agg([t["total_rotation"].get("attempts", 0) - t["total_rotation"].get("ok", 0) for t in rows]),
++             "rotation_verify_errors": agg([t["total_rotation"].get("tls_verify_error", 0) for t in rows]),
++             "rotation_connect_fail": agg([t["total_rotation"].get("connect_fail", 0) for t in rows]),
++             "rotation_success_rate": agg([t["total_rotation"].get("success_rate") for t in rows]),
++             "common_success_rate": agg([t["total_common"].get("success_rate") for t in rows]),
++             "clients": {}}
++        for c in CLIENTS:
++            a["clients"][c] = {k: agg([t["clients"][c][k] for t in rows])
++                               for k in ("failed_rotation", "verify_20", "outage_s", "outage_lower_s", "first_fail_s",
++                                         "recovered_s", "success_rotation", "success_common", "episodes")}
++        aggregates[sc] = a
++
++    L = []
++    w = L.append
++    w("# Phase 3B comparison (generated by `labctl.py compare`)\n")
++    w("Pilot-tagged and invalid runs are listed but excluded from the aggregates. "
++      "Failed = attempts − ok in [T0, end). Outage = sum of episode durations (first fail → first ok after) "
++      "for episodes starting in the window. Resolution ≈ 0.5 s.\n")
++    w("## Runs\n")
++    w("| run | scenario | tag | commit | code patch | valid | included | reasons |")
++    w("|---|---|---|---|---|---|---|---|")
++    for r in runs:
++        w(f"| {r['run_id']} | {r['scenario']} | {r['tag'] or ''} | {r['commit']} | {r['code_patch_sha256']} | "
++          f"{r['valid']} | {r in included} | {'; '.join(r['reasons'] or [])} |")
++    w("\n## Per run\n")
++    w("| run | scenario | incl | attempts | failed | verify err | connect fail | success (window) | success (common 45 s) | completion s | max late ms | a failed / outage s | b failed / outage s | c failed / outage s | file≠runtime a/b/c |")
++    w("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
++    for t in table:
++        tr = t["total_rotation"]
++        cl = t["clients"]
++        w(f"| {t['run_id']} | {t['scenario']} | {'✓' if t['included'] else '—'} | {tr.get('attempts')} | "
++          f"{tr.get('attempts', 0) - tr.get('ok', 0)} | {tr.get('tls_verify_error', 0)} | {tr.get('connect_fail', 0)} | "
++          f"{tr.get('success_rate')} | {t['total_common'].get('success_rate')} | {t['completion_s']} | {t['max_late_ms']} | "
++          + " | ".join(f"{cl[c]['failed_rotation']} / {cl[c]['outage_s']}" for c in CLIENTS)
++          + f" | {'/'.join(str(t['file_ne_runtime'][c]) for c in CLIENTS)} |")
++    w("\n## Aggregates over included runs (min – max, mean)\n")
++
++    def fmt(x):
++        return "—" if not x else f"{x['min']} – {x['max']} (mean {x['mean']}, n={x['n']})"
++    w("| scenario | completion s | attempts | failed | verify errors | connect fail | success (window) | success (common 45 s) |")
++    w("|---|---|---|---|---|---|---|---|")
++    for sc, a in aggregates.items():
++        w(f"| {sc} | {fmt(a['completion_s'])} | {fmt(a['rotation_attempts'])} | {fmt(a['rotation_failed'])} | "
++          f"{fmt(a['rotation_verify_errors'])} | {fmt(a['rotation_connect_fail'])} | {fmt(a['rotation_success_rate'])} | "
++          f"{fmt(a['common_success_rate'])} |")
++    w("\n| scenario | client | failed | verify 20 | outage s | outage lower s | first fail T0+s | recovered T0+s | success (window) | success (common) |")
++    w("|---|---|---|---|---|---|---|---|---|---|")
++    for sc, a in aggregates.items():
++        for c in CLIENTS:
++            x = a["clients"][c]
++            w(f"| {sc} | {c} | {fmt(x['failed_rotation'])} | {fmt(x['verify_20'])} | {fmt(x['outage_s'])} | "
++              f"{fmt(x['outage_lower_s'])} | {fmt(x['first_fail_s'])} | {fmt(x['recovered_s'])} | "
++              f"{fmt(x['success_rotation'])} | {fmt(x['success_common'])} |")
++    with open(os.path.join(out_dir, "comparison.md"), "w") as f:
++        f.write("\n".join(L) + "\n")
++    with open(os.path.join(out_dir, "comparison.json"), "w") as f:
++        json.dump({"runs": [{k: v for k, v in r.items() if k != "rot"} for r in runs],
++                   "per_run": table, "aggregates": aggregates}, f, indent=1, ensure_ascii=False)
++    print(f"[compare] {len(runs)} runs, {len(included)} included -> {out_dir}/comparison.md")
++    return 0
+diff --git a/experiments/framework/labctl.py b/experiments/framework/labctl.py
+index dc14457..4a936f8 100755
+--- a/experiments/framework/labctl.py
++++ b/experiments/framework/labctl.py
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env python3
+-"""ca-rotation-lab measurement runner (Phase 3A). Host side, Python 3.9+, stdlib only.
++"""ca-rotation-lab measurement runner (Phase 3A/3B). Host side, Python 3.9+, stdlib only.
+ 
+-  labctl.py run <scenario> [--rate HZ] [--skip-safety]   run a scenario, collect, analyze
++  labctl.py run <scenario> [--rate HZ] [--skip-safety] [--tag T]   run a scenario, collect, analyze
+   labctl.py analyze <run_dir>                            re-run the analysis of a run
++  labctl.py compare --out DIR <run_dir>...               compare rotation runs (Phase 3B)
+   labctl.py clock                                        measure host <-> Docker VM clock offset
+   labctl.py list                                         list scenarios
+ 
+@@ -86,12 +87,24 @@ def clock_sync(samples=15):
+ 
+ 
+ # -------------------------------------------------------------------- run
++class GateFailed(Exception):
++    """An observation gate did not confirm; remaining steps are skipped but
++    data collection still happens (the run is recorded as invalid)."""
++
++
++def bundle_sha(mode):
++    with open(os.path.join(LAB_ROOT, "pki", "bundles", f"trust-{mode}.pem"), "rb") as f:
++        return hashlib.sha256(f.read()).hexdigest()
++
++
+ class Run:
+-    def __init__(self, scenario, rate, run_id=None):
++    def __init__(self, scenario, rate, run_id=None, tag=None):
+         self.scenario = scenario
+         self.rate = rate
+         stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
+-        self.run_id = run_id or f"{stamp}-{scenario['name']}"
++        self.run_id = run_id or f"{stamp}-{scenario['name']}" + (f"-{tag}" if tag else "")
++        self.t0_host = None        # host monotonic time of the rotation.t0 marker
++        self.schedule_ctx = None   # {"at_s", "late_ms"} attached to events of a timed step
+         self.dir = os.path.join(LAB_ROOT, "results", "runs", self.run_id)
+         for d in ("server-logs", "diagnostics", "checks", "raw", "analysis"):
+             os.makedirs(os.path.join(self.dir, d), exist_ok=True)
+@@ -104,8 +117,12 @@ class Run:
+         self.last_stdout = ""
+         self.meta = {"schema": "lab.run/v1", "run_id": self.run_id, "scenario": scenario["name"],
+                      "description": scenario.get("description"), "request_rate_hz": rate,
+-                     "expectations_note": "framework-check expectations are derived from the E0 matrix "
+-                                          "and the client trust policies; they are not E1-E6 hypotheses."}
++                     "expectations_note": scenario.get(
++                         "expectations_note",
++                         "framework-check expectations are derived from the E0 matrix "
++                         "and the client trust policies; they are not E1-E6 hypotheses."),
++                     "tag": tag,
++                     "bundle_sha256": {m: bundle_sha(m) for m in ("old", "dual", "new")}}
+ 
+     # -- event recording -------------------------------------------------
+     def vm(self, host_ns):
+@@ -129,6 +146,8 @@ class Run:
+                "clock": {"offset_ns": self.offset_ns, "uncertainty_ms": self.offset_unc_ms},
+                "command": None,
+                "observed": {"status": "UNKNOWN", "note": "resolved by analysis, see analysis/observations.jsonl"}}
++        if self.schedule_ctx:
++            rec["schedule"] = dict(self.schedule_ctx)
+         self.last_stdout = ""
+         if argv is not None:
+             rc, out, err = sh(argv, env_extra=compose_env, timeout=timeout)
+@@ -159,13 +178,13 @@ class Run:
+             sizes[name] = int(out.strip() or 0) if rc == 0 else None
+         return sizes
+ 
+-    def wait_for_agents(self, expected_sha, since_ns, timeout_s=15):
++    def wait_for_agents(self, expected_sha, since_ns, timeout_s=15, clients=CLIENTS):
+         """Observe each agent until it has sent >= 2 requests whose runtime
+-        trust hash equals the restored file. Returns per-client observation."""
++        trust hash equals the expected bundle. Returns per-client observation."""
+         deadline = time.time() + timeout_s
+-        seen = {c: None for c in CLIENTS}
++        seen = {c: None for c in clients}
+         while time.time() < deadline and any(v is None or not v["ok"] for v in seen.values()):
+-            for c in CLIENTS:
++            for c in clients:
+                 recs = [r for r in self.agent_records(c) if r.get("record") == "request"
+                         and r.get("ts_start_ns", 0) >= since_ns]
+                 if len(recs) >= 2:
+@@ -219,8 +238,7 @@ class Run:
+             mode = state["trust"][c]
+             self.event("client.trust_file_set", target=c, params={"mode": mode},
+                        argv=self.exec_argv(c, "trust-set", mode), expected={"trust_file_mode": mode})
+-            with open(os.path.join(LAB_ROOT, "pki", "bundles", f"trust-{mode}.pem"), "rb") as f:
+-                expected_sha[c] = hashlib.sha256(f.read()).hexdigest()
++            expected_sha[c] = bundle_sha(mode)
+         self.meta["expected_bundle_sha256"] = expected_sha
+         self.log_offsets = self.server_log_sizes()
+         self.meta["server_log_offsets"] = self.log_offsets
+@@ -235,13 +253,53 @@ class Run:
+         if not ok:
+             raise SystemExit(f"restore could not be confirmed by observation: {json.dumps(seen)}")
+ 
++    def wait_until(self, at_s):
++        """Sleep until T0 + at_s (host monotonic). Returns lateness in ms (>= 0)."""
++        target = self.t0_host + at_s
++        now = time.monotonic()
++        if now < target:
++            time.sleep(target - now)
++            return 0.0
++        return round((now - target) * 1000, 1)
++
+     def step(self, st):
+         kind = st["do"]
+-        if kind == "phase":
++        self.schedule_ctx = None
++        if "at_s" in st:
++            late = self.wait_until(st["at_s"])
++            self.schedule_ctx = {"at_s": st["at_s"], "late_ms": late}
++        if kind == "t0":
++            self.t0_host = time.monotonic()
++            self.marker("rotation.t0", strategy=self.scenario.get("strategy"))
++        elif kind == "phase":
+             self.marker("phase.begin", label=st["label"], expect=st.get("expect", {}),
+                         settle_s=st.get("settle_s", scenarios.DEFAULT_SETTLE_S))
+-            time.sleep(st["hold_s"])
++            if "until_s" in st:
++                self.wait_until(st["until_s"])
++            else:
++                time.sleep(st["hold_s"])
+             self.marker("phase.end", label=st["label"])
++        elif kind == "apply":
++            # One "apply" = the client's controlled trust update (docs/13 §2):
++            # file replacement, then (startup_only clients) an immediate restart
++            # so that file (L2) and runtime (L3) change together.
++            self.event("client.trust_file_set", target=st["client"],
++                       params={"mode": st["mode"], "apply": True},
++                       argv=self.exec_argv(st["client"], "trust-set", st["mode"]),
++                       expected={"trust_file_mode": st["mode"]})
++            if st.get("restart"):
++                self.event("client.restart", target=st["client"], params={"apply": True, "mode": st["mode"]},
++                           argv=["docker", "compose", "restart", st["client"]],
++                           compose_env=self.agent_env("agent"),
++                           expected={"new_process": True, "runtime_mode": st["mode"]})
++        elif kind == "gate_runtime":
++            exp = {c: bundle_sha(st["mode"]) for c in st["clients"]}
++            seen = self.wait_for_agents(exp, self.vm(time.time_ns()), timeout_s=st.get("timeout_s", 10),
++                                        clients=st["clients"])
++            ok = all(v and v["ok"] for v in seen.values())
++            self.marker("gate.confirmed" if ok else "gate.failed", mode=st["mode"], observed=seen)
++            if not ok:
++                raise GateFailed(f"runtime gate {st['mode']} not confirmed: {json.dumps(seen)}")
+         elif kind == "server_cert":
+             self.event("server.switch_cert", target="server", params={"profile": st["profile"]},
+                        argv=self.exec_argv("server", "switch-cert", st["profile"]),
+@@ -265,6 +323,7 @@ class Run:
+         elif kind == "diag":
+             for c in st["clients"]:
+                 self.diag(c, st.get("label"))
++                self.schedule_ctx = None  # only the first diag of the step is "scheduled"
+         elif kind == "classification_checks":
+             self.classification_checks()
+         else:
+@@ -342,12 +401,28 @@ class Run:
+ 
+ 
+ 
+-def git_state():
++CODE_PATHS = ["docker", "config", "compose.yaml", "scripts", "experiments", "Makefile"]
++
++
++def git_state(run_dir=None):
++    """Commit + dirty flag. If code paths differ from HEAD, the exact diff is
++    saved as <run_dir>/code.patch so an uncommitted run stays reproducible."""
+     rc, head, _ = sh(["git", "rev-parse", "HEAD"])
+     rc2, st, _ = sh(["git", "status", "--porcelain"])
+-    return {"commit": head.strip() if rc == 0 else None,
+-            "dirty": bool(st.strip()) if rc2 == 0 else None,
+-            "dirty_files": st.strip().splitlines()[:50] if rc2 == 0 else None}
++    g = {"commit": head.strip() if rc == 0 else None,
++         "dirty": bool(st.strip()) if rc2 == 0 else None,
++         "dirty_files": st.strip().splitlines()[:50] if rc2 == 0 else None}
++    if run_dir:
++        rc3, patch, _ = sh(["git", "diff", "HEAD", "--", *CODE_PATHS])
++        rc4, untracked, _ = sh(["git", "ls-files", "--others", "--exclude-standard", "--", *CODE_PATHS])
++        g["code_dirty"] = bool(patch.strip() or untracked.strip())
++        g["code_untracked"] = untracked.split()
++        if patch.strip():
++            with open(os.path.join(run_dir, "code.patch"), "w") as f:
++                f.write(patch)
++            g["code_patch"] = "code.patch"
++            g["code_patch_sha256"] = hashlib.sha256(patch.encode()).hexdigest()
++    return g
+ 
+ 
+ def versions():
+@@ -366,10 +441,10 @@ def versions():
+ 
+ def cmd_run(args):
+     scenario = scenarios.get(args.scenario)
+-    run = Run(scenario, args.rate)
++    run = Run(scenario, args.rate, tag=args.tag)
+     print(f"[labctl] run {run.run_id}", file=sys.stderr)
+     run.meta["started_at_host"] = iso(time.time_ns())
+-    run.meta["git"] = git_state()
++    run.meta["git"] = git_state(run.dir)
+     t_wall0 = time.time()
+     try:
+         run.preflight(args.skip_safety)
+@@ -379,9 +454,13 @@ def cmd_run(args):
+         run.event("clock.sync", params=cs, kind="clock")
+         run.meta["versions"] = versions()
+         run.restore(scenario["initial"])
+-        for st in scenario["steps"]:
+-            print(f"[labctl]   step {st['do']} {st.get('label', '')}", file=sys.stderr)
+-            run.step(st)
++        try:
++            for st in scenario["steps"]:
++                print(f"[labctl]   step {st['do']} {st.get('label', '')}", file=sys.stderr)
++                run.step(st)
++        except GateFailed as gf:  # keep collecting: the run is recorded as invalid
++            run.meta["aborted_steps"] = str(gf)
++            print(f"[labctl] {gf}; remaining steps skipped", file=sys.stderr)
+         cs2 = clock_sync()
+         run.meta["clock_sync_end"] = cs2
+         run.event("clock.sync", params=cs2, kind="clock")
+@@ -412,8 +491,12 @@ def main():
+     r.add_argument("scenario")
+     r.add_argument("--rate", type=float, default=2.0, help="requests per second per client (default 2)")
+     r.add_argument("--skip-safety", action="store_true")
++    r.add_argument("--tag", help="suffix for the run id, e.g. pilot")
+     a = sub.add_parser("analyze")
+     a.add_argument("run_dir")
++    c = sub.add_parser("compare")
++    c.add_argument("--out", required=True)
++    c.add_argument("run_dirs", nargs="+")
+     sub.add_parser("clock")
+     sub.add_parser("list")
+     args = ap.parse_args()
+@@ -423,6 +506,8 @@ def main():
+         with open(os.path.join(args.run_dir, "run.json")) as f:
+             meta = json.load(f)
+         return analyze.analyze(args.run_dir, scenarios.get(meta["scenario"]))
++    if args.cmd == "compare":
++        return analyze.compare(args.run_dirs, args.out)
+     if args.cmd == "clock":
+         print(json.dumps(clock_sync(), indent=2))
+         return 0
+diff --git a/experiments/framework/scenarios.py b/experiments/framework/scenarios.py
+index b08dcf1..a9160fd 100644
+--- a/experiments/framework/scenarios.py
++++ b/experiments/framework/scenarios.py
+@@ -4,7 +4,7 @@ Phase 3A contains only `framework-check`: a minimal sequence of normal and
+ failure conditions whose outcomes follow from the E0 matrix and the client
+ trust policies. It validates the MEASUREMENT FRAMEWORK (does it record and
+ correlate correctly?). It is not E1/E2 and tests none of the docs/07
+-hypotheses. E1/E2 scenarios are added in Phase 3B.
++hypotheses. E1/E2 scenarios (Phase 3B) follow below; see docs/13.
+ 
+ Expectation keys per client:  "ok" | "tls_verify_error:<code>" | "connect_error" | ...
+ Optional "match": {client: bool} = expected trust.file_matches_runtime.
+@@ -66,7 +66,87 @@ FRAMEWORK_CHECK = {
+     ],
+ }
+ 
+-SCENARIOS = {FRAMEWORK_CHECK["name"]: FRAMEWORK_CHECK}
++# ---------------------------------------------------------------- Phase 3B
++# E1 / E1' / E2 as specified in docs/13 (written before any E1/E2 run).
++# Times are seconds after T0. Delays: a = 0 s, b = 20 s, c = 30 s.
++# "apply" = the client's controlled trust update; client-b (startup_only) is
++# restarted immediately after its file is replaced (docs/13 §2), so that the
++# comparison does not include E3b-style unapplied runtime trust.
++ALL = ["client-a", "client-b", "client-c"]
++ROTATION_INITIAL = {"server": "old", "trust": {c: "old" for c in ALL}}
++ROTATION_NOTE = ("E1/E2 run (docs/13). Only S0 has expectations: it is the precondition that every "
++                 "client connects with OLD trust. Hypotheses are compared in docs/14, not here.")
++S0 = [
++    {"do": "phase", "label": "S0 pre-rotation (all trust old, server old)", "hold_s": 10,
++     "expect": {c: "ok" for c in ALL}},
++    {"do": "diag", "label": "S0", "clients": ALL},
++    {"do": "t0"},
++]
++
++
++def _apply(client, mode, at_s):
++    return {"do": "apply", "client": client, "mode": mode, "at_s": at_s, "restart": client == "client-b"}
++
++
++E1_BIGBANG = {
++    "name": "e1-bigbang", "strategy": "big_bang", "description": "E1 Big Bang: server NEW and trust-new at T0, clients apply at a/b/c delays",
++    "expectations_note": ROTATION_NOTE, "initial": ROTATION_INITIAL,
++    "rotation": {"end_s": 45, "common_window_s": 45, "final": {"server": "new", "trust": "new"},
++                 "stages": [["T0-20 server NEW, a applied", 0, 20], ["T20-30 b applied", 20, 30],
++                            ["T30-45 c applied", 30, 45]]},
++    "steps": S0 + [
++        {"do": "server_cert", "profile": "new", "at_s": 0},
++        _apply("client-a", "new", 0),
++        {"do": "diag", "label": "T+8 server NEW, b/c still old", "clients": ALL, "at_s": 8},
++        _apply("client-b", "new", 20),
++        _apply("client-c", "new", 30),
++        {"do": "diag", "label": "T+40 all applied", "clients": ALL, "at_s": 40},
++        {"do": "phase", "label": "tail", "until_s": 45},
++    ],
++}
++
++E1_CLIENTS_FIRST = {
++    "name": "e1-clients-first", "strategy": "big_bang_clients_first",
++    "description": "E1' (H1'): trust-new applied at a/b/c delays first, server NEW after the last client",
++    "expectations_note": ROTATION_NOTE, "initial": ROTATION_INITIAL,
++    "rotation": {"end_s": 45, "common_window_s": 45, "final": {"server": "new", "trust": "new"},
++                 "stages": [["T0-20 a applied (server old)", 0, 20], ["T20-30 b applied (server old)", 20, 30],
++                            ["T30-45 c applied, server NEW", 30, 45]]},
++    "steps": S0 + [
++        _apply("client-a", "new", 0),
++        {"do": "diag", "label": "T+8 a new-only, server OLD", "clients": ALL, "at_s": 8},
++        _apply("client-b", "new", 20),
++        _apply("client-c", "new", 30),
++        {"do": "server_cert", "profile": "new", "at_s": 30},
++        {"do": "diag", "label": "T+40 all applied, server NEW", "clients": ALL, "at_s": 40},
++        {"do": "phase", "label": "tail", "until_s": 45},
++    ],
++}
++
++E2_DUAL = {
++    "name": "e2-dual-trust", "strategy": "dual_trust",
++    "description": "E2 Dual Trust: (1) dual at a/b/c delays, gate, (2) server NEW, (3) new at a/b/c delays",
++    "expectations_note": ROTATION_NOTE, "initial": ROTATION_INITIAL,
++    "rotation": {"end_s": 85, "common_window_s": 45, "final": {"server": "new", "trust": "new"},
++                 "stages": [["(1) T0-36 dual applied (server old)", 0, 36], ["(2) T36-40 server NEW", 36, 40],
++                            ["(3) T40-85 new applied", 40, 85]]},
++    "steps": S0 + [
++        _apply("client-a", "dual", 0),
++        _apply("client-b", "dual", 20),
++        _apply("client-c", "dual", 30),
++        {"do": "gate_runtime", "mode": "dual", "clients": ALL, "at_s": 31, "timeout_s": 4},
++        {"do": "diag", "label": "T+33 dual, server OLD", "clients": ALL, "at_s": 33},
++        {"do": "server_cert", "profile": "new", "at_s": 36},
++        {"do": "diag", "label": "T+38 dual, server NEW", "clients": ALL, "at_s": 38},
++        _apply("client-a", "new", 40),
++        _apply("client-b", "new", 60),
++        _apply("client-c", "new", 70),
++        {"do": "diag", "label": "T+80 all new", "clients": ALL, "at_s": 80},
++        {"do": "phase", "label": "tail", "until_s": 85},
++    ],
++}
++
++SCENARIOS = {s["name"]: s for s in (FRAMEWORK_CHECK, E1_BIGBANG, E1_CLIENTS_FIRST, E2_DUAL)}
+ 
+ 
+ def get(name):

@@ -1,0 +1,145 @@
+=== tls-diag v1
+basis=trust_file
+client=client-b
+target=service.rotation.test:443
+ts_start_ns=1797147170257134715
+trust_file_sha256=fe7250b102f57062ba41a747417706296dc7e8f1f5f9af82d45f6596d7a2122a
+trust_file_mode=old
+trust_file_root=CA Rotation Lab OLD Root CA G1
+=== s_client
+Connecting to 10.203.77.10
+CONNECTED(00000003)
+depth=2 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Root CA G1
+verify return:1
+depth=1 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+verify return:1
+depth=0 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1) server, CN=service.rotation.test
+verify return:1
+---
+Certificate chain
+ 0 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1) server, CN=service.rotation.test
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 13 05:43:13 2026 GMT; NotAfter: Jan 14 05:43:13 2028 GMT
+-----BEGIN CERTIFICATE-----
+MIICxjCCAm2gAwIBAgIRAJvSKbRerXfeVh6iKJ6anD8wCgYIKoZIzj0EAwIwgZMx
+CzAJBgNVBAYTAktSMTYwNAYDVQQKDC1jYS1yb3RhdGlvbi1sYWIgVEVTVCBQS0kg
+LSBOT1QgRk9SIFBST0RVQ1RJT04xGzAZBgNVBAsMEk9MRCBoaWVyYXJjaHkgKEcx
+KTEvMC0GA1UEAwwmQ0EgUm90YXRpb24gTGFiIE9MRCBJbnRlcm1lZGlhdGUgQ0Eg
+RzEwHhcNMjYxMjEzMDU0MzEzWhcNMjgwMTE0MDU0MzEzWjCBiTELMAkGA1UEBhMC
+S1IxNjA0BgNVBAoMLWNhLXJvdGF0aW9uLWxhYiBURVNUIFBLSSAtIE5PVCBGT1Ig
+UFJPRFVDVElPTjEiMCAGA1UECwwZT0xEIGhpZXJhcmNoeSAoRzEpIHNlcnZlcjEe
+MBwGA1UEAwwVc2VydmljZS5yb3RhdGlvbi50ZXN0MFkwEwYHKoZIzj0CAQYIKoZI
+zj0DAQcDQgAEGsqX/ELEpXUllB07j0ywRO8xkjFhc/fxumT8RNTiz0RzG72IUdBr
+trBRPxPNIUjRIoFq4ASO185VBTASL7vv66OBqTCBpjAMBgNVHRMBAf8EAjAAMA4G
+A1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAdBgNVHQ4EFgQUs06m
++nNsi7DJidTzUQ9QmkgyAZMwHwYDVR0jBBgwFoAUo/UI5CH9siv+5mDGPzvxvpaG
+05QwMQYDVR0RBCowKIIVc2VydmljZS5yb3RhdGlvbi50ZXN0gglsb2NhbGhvc3SH
+BH8AAAEwCgYIKoZIzj0EAwIDRwAwRAIgGgtifClpLbtzRsTqXn+GaIPvm/JjrGUN
+f/KRjMLAffkCIDTIgp5GT9J+LLb/VAXDJPFL/UUEjY2OUVPCNREDslGO
+-----END CERTIFICATE-----
+ 1 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Root CA G1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Dec 13 05:43:13 2026 GMT; NotAfter: Dec 12 05:43:13 2029 GMT
+-----BEGIN CERTIFICATE-----
+MIIC/zCCAoagAwIBAgIRAOuJGeExI3wQiN+G0CP4b9swCgYIKoZIzj0EAwMwgYsx
+CzAJBgNVBAYTAktSMTYwNAYDVQQKDC1jYS1yb3RhdGlvbi1sYWIgVEVTVCBQS0kg
+LSBOT1QgRk9SIFBST0RVQ1RJT04xGzAZBgNVBAsMEk9MRCBoaWVyYXJjaHkgKEcx
+KTEnMCUGA1UEAwweQ0EgUm90YXRpb24gTGFiIE9MRCBSb290IENBIEcxMB4XDTI2
+MTIxMzA1NDMxM1oXDTI5MTIxMjA1NDMxM1owgZMxCzAJBgNVBAYTAktSMTYwNAYD
+VQQKDC1jYS1yb3RhdGlvbi1sYWIgVEVTVCBQS0kgLSBOT1QgRk9SIFBST0RVQ1RJ
+T04xGzAZBgNVBAsMEk9MRCBoaWVyYXJjaHkgKEcxKTEvMC0GA1UEAwwmQ0EgUm90
+YXRpb24gTGFiIE9MRCBJbnRlcm1lZGlhdGUgQ0EgRzEwWTATBgcqhkjOPQIBBggq
+hkjOPQMBBwNCAAQyBHCILNrcfXm4RcrCaEm95PuNIoOHuMRK9kDvO4j/SmEtS+HI
+zpX+C9ajBlAqMz8WnLSj0GlCmlILCM5RWqiIo4HAMIG9MBIGA1UdEwEB/wQIMAYB
+Af8CAQAwDgYDVR0PAQH/BAQDAgEGMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEF
+BQcDAjAdBgNVHQ4EFgQUo/UI5CH9siv+5mDGPzvxvpaG05QwHwYDVR0jBBgwFoAU
+FZFBS8iDhx+Ke69RrNbV0Q3i/YQwOAYDVR0eAQH/BC4wLKAqMA+CDXJvdGF0aW9u
+LnRlc3QwC4IJbG9jYWxob3N0MAqHCH8AAAD/AAAAMAoGCCqGSM49BAMDA2cAMGQC
+MHOLq1BuUJBjaO3d0fMPmr7lGluM7LvqTSAgldKqdtfD5JJ+WrQMrYQRTGpe0/Wi
+8AIwfRbQngXWvYRsq6izJqOlYPP6HUVre5BdslE0GWhBrovtQPOuEUIy6Q/sacrX
+h1TE
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1) server, CN=service.rotation.test
+issuer=C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 2953 bytes and written 1634 bytes
+Verification: OK
+Verified peername: service.rotation.test
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: [REDACTED]
+    Session-ID-ctx: 
+    Resumption PSK: [REDACTED]
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 300 (seconds)
+    TLS session ticket:
+    0000 - [REDACTED]
+    0010 - [REDACTED]
+
+    Start Time: 1797147170
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: [REDACTED]
+    Session-ID-ctx: DONE
+
+    Resumption PSK: [REDACTED]
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 300 (seconds)
+    TLS session ticket:
+    0000 - [REDACTED]
+    0010 - [REDACTED]
+
+    Start Time: 1797147170
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+session_secrets_redacted=yes
+s_client_exit=0
+s_client_verify_return_code=0
+=== served_chain
+served_chain_len=2
+served_chain_0=CN=service.rotation.test,OU=OLD hierarchy (G1) server,O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION,C=KR | issuer=CN=CA Rotation Lab OLD Intermediate CA G1,OU=OLD hierarchy (G1),O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION,C=KR
+served_chain_1=CN=CA Rotation Lab OLD Intermediate CA G1,OU=OLD hierarchy (G1),O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION,C=KR | issuer=CN=CA Rotation Lab OLD Root CA G1,OU=OLD hierarchy (G1),O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION,C=KR
+=== verify
+c0.pem: OK
+verify_exit=0
+verify_error_code=
+ts_end_ns=1797147170300286299
+=== end

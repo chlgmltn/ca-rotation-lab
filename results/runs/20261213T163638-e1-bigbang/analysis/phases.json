@@ -1,0 +1,110 @@
+[
+ {
+  "phase": "S0 pre-rotation (all trust old, server old)",
+  "client": "client-a",
+  "requests": 20,
+  "steady_requests": 17,
+  "outcomes": {
+   "ok": 20
+  },
+  "steady_outcomes": {
+   "ok": 17
+  },
+  "expected": "ok",
+  "file_matches_runtime_steady": {
+   "True": 17
+  },
+  "expected_match": null,
+  "pass": true
+ },
+ {
+  "phase": "S0 pre-rotation (all trust old, server old)",
+  "client": "client-b",
+  "requests": 20,
+  "steady_requests": 17,
+  "outcomes": {
+   "ok": 20
+  },
+  "steady_outcomes": {
+   "ok": 17
+  },
+  "expected": "ok",
+  "file_matches_runtime_steady": {
+   "True": 17
+  },
+  "expected_match": null,
+  "pass": true
+ },
+ {
+  "phase": "S0 pre-rotation (all trust old, server old)",
+  "client": "client-c",
+  "requests": 20,
+  "steady_requests": 17,
+  "outcomes": {
+   "ok": 20
+  },
+  "steady_outcomes": {
+   "ok": 17
+  },
+  "expected": "ok",
+  "file_matches_runtime_steady": {
+   "True": 17
+  },
+  "expected_match": null,
+  "pass": true
+ },
+ {
+  "phase": "tail",
+  "client": "client-a",
+  "requests": 9,
+  "steady_requests": 6,
+  "outcomes": {
+   "ok": 9
+  },
+  "steady_outcomes": {
+   "ok": 6
+  },
+  "expected": null,
+  "file_matches_runtime_steady": {
+   "True": 6
+  },
+  "expected_match": null,
+  "pass": true
+ },
+ {
+  "phase": "tail",
+  "client": "client-b",
+  "requests": 10,
+  "steady_requests": 7,
+  "outcomes": {
+   "ok": 10
+  },
+  "steady_outcomes": {
+   "ok": 7
+  },
+  "expected": null,
+  "file_matches_runtime_steady": {
+   "True": 7
+  },
+  "expected_match": null,
+  "pass": true
+ },
+ {
+  "phase": "tail",
+  "client": "client-c",
+  "requests": 9,
+  "steady_requests": 6,
+  "outcomes": {
+   "ok": 9
+  },
+  "steady_outcomes": {
+   "ok": 6
+  },
+  "expected": null,
+  "file_matches_runtime_steady": {
+   "True": 6
+  },
+  "expected_match": null,
+  "pass": true
+ }
+]

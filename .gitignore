@@ -20,6 +20,9 @@ results/**/*.log
 !results/runs/20261213T155133-framework-check/server-logs/*.log
 !results/runs/20261213T155721-framework-check/server-logs/*.log
 !results/runs/20261213T160831-framework-check/server-logs/*.log
+!results/runs/20261213T163225-e1-bigbang/server-logs/*.log
+!results/runs/20261213T163337-e1-clients-first/server-logs/*.log
+!results/runs/20261213T163447-e2-dual-trust/server-logs/*.log
 
 # ---- OS / editor ----
 .DS_Store

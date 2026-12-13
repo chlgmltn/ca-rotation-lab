@@ -1,0 +1,91 @@
+=== tls-diag v1
+basis=trust_file
+client=client-c
+target=service.rotation.test:443
+ts_start_ns=1797147178877940136
+trust_file_sha256=fe7250b102f57062ba41a747417706296dc7e8f1f5f9af82d45f6596d7a2122a
+trust_file_mode=old
+trust_file_root=CA Rotation Lab OLD Root CA G1
+=== s_client
+Connecting to 10.203.77.10
+CONNECTED(00000003)
+depth=1 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2), CN=CA Rotation Lab NEW Intermediate CA G2
+verify error:num=20:unable to get local issuer certificate
+28AD1784FFFF0000:error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl/statem/statem_clnt.c:2124:
+---
+Certificate chain
+ 0 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2) server, CN=service.rotation.test
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2), CN=CA Rotation Lab NEW Intermediate CA G2
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 13 05:43:13 2026 GMT; NotAfter: Jan 14 05:43:13 2028 GMT
+-----BEGIN CERTIFICATE-----
+MIICxzCCAmygAwIBAgIQHOGTP/xsIlXEkjaBTLPF0TAKBggqhkjOPQQDAjCBkzEL
+MAkGA1UEBhMCS1IxNjA0BgNVBAoMLWNhLXJvdGF0aW9uLWxhYiBURVNUIFBLSSAt
+IE5PVCBGT1IgUFJPRFVDVElPTjEbMBkGA1UECwwSTkVXIGhpZXJhcmNoeSAoRzIp
+MS8wLQYDVQQDDCZDQSBSb3RhdGlvbiBMYWIgTkVXIEludGVybWVkaWF0ZSBDQSBH
+MjAeFw0yNjEyMTMwNTQzMTNaFw0yODAxMTQwNTQzMTNaMIGJMQswCQYDVQQGEwJL
+UjE2MDQGA1UECgwtY2Etcm90YXRpb24tbGFiIFRFU1QgUEtJIC0gTk9UIEZPUiBQ
+Uk9EVUNUSU9OMSIwIAYDVQQLDBlORVcgaGllcmFyY2h5IChHMikgc2VydmVyMR4w
+HAYDVQQDDBVzZXJ2aWNlLnJvdGF0aW9uLnRlc3QwWTATBgcqhkjOPQIBBggqhkjO
+PQMBBwNCAAQroTPup/Okko12XFnDsSVdSt61wIDHcgr0dx2xJTvsE1ULMCeZk8Jv
+k9k2+zdS+sKiPX26SWHVk0YhF06CKMZco4GpMIGmMAwGA1UdEwEB/wQCMAAwDgYD
+VR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMBMB0GA1UdDgQWBBTERvWD
+UTlpe3hK57NDwCZT0FjTxjAfBgNVHSMEGDAWgBRLb4YwPPj4DgYhhsGKsyuYnrcA
+FTAxBgNVHREEKjAoghVzZXJ2aWNlLnJvdGF0aW9uLnRlc3SCCWxvY2FsaG9zdIcE
+fwAAATAKBggqhkjOPQQDAgNJADBGAiEA1ee1hGobSX+8hFZuUd95HcjYPaU90e3D
+Z8xrhoIRtNUCIQCQfwK0+POtdeSkSLqVPK1RBUSS+H/Q5EacEyk+/cf6ZQ==
+-----END CERTIFICATE-----
+ 1 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2), CN=CA Rotation Lab NEW Intermediate CA G2
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2), CN=CA Rotation Lab NEW Root CA G2
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Dec 13 05:43:13 2026 GMT; NotAfter: Dec 12 05:43:13 2029 GMT
+-----BEGIN CERTIFICATE-----
+MIIC/zCCAoWgAwIBAgIQQDw/OrRVPUD4EG+DrWwwXDAKBggqhkjOPQQDAzCBizEL
+MAkGA1UEBhMCS1IxNjA0BgNVBAoMLWNhLXJvdGF0aW9uLWxhYiBURVNUIFBLSSAt
+IE5PVCBGT1IgUFJPRFVDVElPTjEbMBkGA1UECwwSTkVXIGhpZXJhcmNoeSAoRzIp
+MScwJQYDVQQDDB5DQSBSb3RhdGlvbiBMYWIgTkVXIFJvb3QgQ0EgRzIwHhcNMjYx
+MjEzMDU0MzEzWhcNMjkxMjEyMDU0MzEzWjCBkzELMAkGA1UEBhMCS1IxNjA0BgNV
+BAoMLWNhLXJvdGF0aW9uLWxhYiBURVNUIFBLSSAtIE5PVCBGT1IgUFJPRFVDVElP
+TjEbMBkGA1UECwwSTkVXIGhpZXJhcmNoeSAoRzIpMS8wLQYDVQQDDCZDQSBSb3Rh
+dGlvbiBMYWIgTkVXIEludGVybWVkaWF0ZSBDQSBHMjBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABI7Djmp7tYW6UFrUzNQu2eyRSofrC7vcJlIZTtbIvnvWtXi8z0mm
+LzaMsA2gtgEy4LGEJfSYWqhgiX/O+KnedcqjgcAwgb0wEgYDVR0TAQH/BAgwBgEB
+/wIBADAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUF
+BwMCMB0GA1UdDgQWBBRLb4YwPPj4DgYhhsGKsyuYnrcAFTAfBgNVHSMEGDAWgBRT
+Ggdn9cIH1D6wThgMJttZ09VXjTA4BgNVHR4BAf8ELjAsoCowD4INcm90YXRpb24u
+dGVzdDALgglsb2NhbGhvc3QwCocIfwAAAP8AAAAwCgYIKoZIzj0EAwMDaAAwZQIw
+dMDiGm1ZVZvy1/6QAUDFkPKgG9/N9ATrC3JVnRJ9vL/HZzWS4yZdA5ZDN8xIYnC9
+AjEA/yPjtBlpj40bUCruNCfX1shufHyzBpxZ0UD5BDvLNvAIZycwqj8NjBjnVv3L
+OCtS
+-----END CERTIFICATE-----
+---
+no peer certificate available
+---
+No client certificate CA names sent
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 2779 bytes and written 1561 bytes
+Verification error: unable to get local issuer certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+This TLS version forbids renegotiation.
+No ALPN negotiated
+Early data was not sent
+Verify return code: 20 (unable to get local issuer certificate)
+---
+session_secrets_redacted=yes
+s_client_exit=1
+s_client_verify_return_code=20
+=== served_chain
+served_chain_len=2
+served_chain_0=CN=service.rotation.test,OU=NEW hierarchy (G2) server,O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION,C=KR | issuer=CN=CA Rotation Lab NEW Intermediate CA G2,OU=NEW hierarchy (G2),O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION,C=KR
+served_chain_1=CN=CA Rotation Lab NEW Intermediate CA G2,OU=NEW hierarchy (G2),O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION,C=KR | issuer=CN=CA Rotation Lab NEW Root CA G2,OU=NEW hierarchy (G2),O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION,C=KR
+=== verify
+C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2), CN=CA Rotation Lab NEW Intermediate CA G2
+error 20 at 1 depth lookup: unable to get local issuer certificate
+error c0.pem: verification failed
+verify_exit=2
+verify_error_code=20
+ts_end_ns=1797147178917527511
+=== end

@@ -1,0 +1,13 @@
+client=client-a trust_mode=old target=service.rotation.test:443
+depth=2 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Root CA G1
+depth=1 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+depth=0 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1) server, CN=service.rotation.test
+ 0 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1) server, CN=service.rotation.test
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+ 1 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Root CA G1
+Verification: OK
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+openssl_exit=0

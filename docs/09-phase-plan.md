@@ -4,7 +4,7 @@
 **과제 보고서 MVP(E0~E2)를 먼저 끝내고**, 블로그·포트폴리오 범위(E3a~E6)로 확장한다.
 
 ```
-Phase 1 ✅ PKI ─ Phase 2 ✅ Docker + E0 ─┬─ Phase 3A ✅ 측정 프레임워크 ─ Phase 3B E1/E2 ──▶ [과제 보고서 MVP]
+Phase 1 ✅ PKI ─ Phase 2 ✅ Docker + E0 ─┬─ Phase 3A ✅ 측정 프레임워크 ─ Phase 3B ✅ E1/E2 ──▶ [과제 보고서 MVP]
                                          └─ Phase 4 E3a/E3b/E4 ─ Phase 5 E5 ─ Phase 6 Validator + E6 ─ Phase 7 블로그
 ```
 
@@ -32,7 +32,11 @@ Phase 1 ✅ PKI ─ Phase 2 ✅ Docker + E0 ─┬─ Phase 3A ✅ 측정 프레
 
 **제외 (3A 범위 밖)**: E1/E2/E3/롤백 실험, 배포 시뮬레이터(N2), canary(N5), Validator(N6), 웹 대시보드.
 
-## Phase 3B: E1/E2 (과제 보고서 MVP)
+## Phase 3B: E1/E2 (과제 보고서 MVP) ✅ (2026-12-13)
+
+설계(실행 전): [13](13-phase3b-e1-e2-design.md), 결과: [14](14-phase3b-results.md), OpenSSL 증적: [15](15-openssl-evidence.md).
+E1·E1′·E2 각 3회 본 실행(9/9 유효) + 시험 실행 3회. 07 대비 구현상 변경 D1~D4는 실행 전에 기록했다(07 §10 R3).
+`per_job`(C)과 배포 시뮬레이터(N2)는 사용자 범위 지시에 따라 구현하지 않고 계획표 apply로 대체했다(아래 표의 원 계획은 보존).
 
 | 작업 | 08 참조 |
 |---|---|

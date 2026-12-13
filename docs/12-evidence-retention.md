@@ -35,6 +35,9 @@ Phase 1~2의 기존 규칙(`results/**/*.log` 제외)은 바꾸지 않고 그 �
 |---|---|---|
 | `20261213T155721-framework-check` | ✅ PASS (상태 오염 후 실행) | 대표 성공 실행. access/error log 대조 결과의 근거 |
 | `20261213T160831-framework-check` | ✅ PASS (커밋 `9e121f6`, clean) | 커밋된 코드 기준 대표 성공 실행 (11 §7) |
+| `20261213T163225-e1-bigbang` | Phase 3B E1 본 실행 1회차 | 전략별 대표 실행. 15 §3.3의 error log 인용 원본 |
+| `20261213T163337-e1-clients-first` | Phase 3B E1′ 본 실행 1회차 | 전략별 대표 실행 |
+| `20261213T163447-e2-dual-trust` | Phase 3B E2 본 실행 1회차 | 전략별 대표 실행 |
 | `20261213T154824-framework-check` | ❌ FAIL | 첫 실패 실행. 결과 분류 점검 실패(`20`)와 서버 정지(P7) 구간을 서버 측 기록과 대조할 수 있는 근거 |
 | `20261213T155133-framework-check` | ⚠️ 수집 경계 결함 | 수집되지 않은 요청의 `alert unknown ca` 1건이 error log에만 남아 있다. 결함 발견의 직접 근거 |
 
@@ -71,3 +74,11 @@ Phase 1~2의 기존 규칙(`results/**/*.log` 제외)은 바꾸지 않고 그 �
 
 - 커밋 `fd1b412` 이후, Phase 3A 커밋 전에 실행한 결과는 `run.json`에 `git.commit=fd1b412…`, `git.dirty=true`로 남아 있다. **나중에 만든 커밋 해시를 이 실행들에 소급해 적지 않는다.**
 - 커밋 이후의 재검증 실행은 별도 디렉터리와 [11 §7](11-phase3a-results.md#7-커밋-이후-재검증)에 따로 기록한다.
+
+## 6. Phase 3B 적용 (2026-12-13)
+
+- 시험 실행 3회와 본 실행 9회 **모두** `requests.jsonl`, `events.jsonl`, `run.json`, `code.patch`, `diagnostics/`, `checks/`, `analysis/`를 보존한다.
+- 원시 서버 로그는 전략별 대표 실행 1회(각 1회차, 결과를 보기 전에 정한 기준)만 보존한다. 나머지 8회의 서버 로그는 로컬에만 있다. 모든 실행의 대조 결과(access/error log ↔ 요청)는 `analysis/`에 남아 있다.
+- `raw/*.log`는 이전과 같이 제외한다(JSONL과 내용 동일).
+- 새 진단 파일의 세션 비밀값은 `tls-diag`가 기록 시점에 제거했다. 커밋 전 검색으로 남은 값이 없음을 확인했다.
+- `results/phase3b/`: 비교표(`comparison.md/json`)와 호스트 `openssl verify` 행렬 출력을 보존한다.

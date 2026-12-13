@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""ca-rotation-lab measurement runner (Phase 3A). Host side, Python 3.9+, stdlib only.
+"""ca-rotation-lab measurement runner (Phase 3A/3B). Host side, Python 3.9+, stdlib only.
 
-  labctl.py run <scenario> [--rate HZ] [--skip-safety]   run a scenario, collect, analyze
+  labctl.py run <scenario> [--rate HZ] [--skip-safety] [--tag T]   run a scenario, collect, analyze
   labctl.py analyze <run_dir>                            re-run the analysis of a run
+  labctl.py compare --out DIR <run_dir>...               compare rotation runs (Phase 3B)
   labctl.py clock                                        measure host <-> Docker VM clock offset
   labctl.py list                                         list scenarios
 
@@ -86,12 +87,24 @@ def clock_sync(samples=15):
 
 
 # -------------------------------------------------------------------- run
+class GateFailed(Exception):
+    """An observation gate did not confirm; remaining steps are skipped but
+    data collection still happens (the run is recorded as invalid)."""
+
+
+def bundle_sha(mode):
+    with open(os.path.join(LAB_ROOT, "pki", "bundles", f"trust-{mode}.pem"), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
 class Run:
-    def __init__(self, scenario, rate, run_id=None):
+    def __init__(self, scenario, rate, run_id=None, tag=None):
         self.scenario = scenario
         self.rate = rate
         stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
-        self.run_id = run_id or f"{stamp}-{scenario['name']}"
+        self.run_id = run_id or f"{stamp}-{scenario['name']}" + (f"-{tag}" if tag else "")
+        self.t0_host = None        # host monotonic time of the rotation.t0 marker
+        self.schedule_ctx = None   # {"at_s", "late_ms"} attached to events of a timed step
         self.dir = os.path.join(LAB_ROOT, "results", "runs", self.run_id)
         for d in ("server-logs", "diagnostics", "checks", "raw", "analysis"):
             os.makedirs(os.path.join(self.dir, d), exist_ok=True)
@@ -104,8 +117,12 @@ class Run:
         self.last_stdout = ""
         self.meta = {"schema": "lab.run/v1", "run_id": self.run_id, "scenario": scenario["name"],
                      "description": scenario.get("description"), "request_rate_hz": rate,
-                     "expectations_note": "framework-check expectations are derived from the E0 matrix "
-                                          "and the client trust policies; they are not E1-E6 hypotheses."}
+                     "expectations_note": scenario.get(
+                         "expectations_note",
+                         "framework-check expectations are derived from the E0 matrix "
+                         "and the client trust policies; they are not E1-E6 hypotheses."),
+                     "tag": tag,
+                     "bundle_sha256": {m: bundle_sha(m) for m in ("old", "dual", "new")}}
 
     # -- event recording -------------------------------------------------
     def vm(self, host_ns):
@@ -129,6 +146,8 @@ class Run:
                "clock": {"offset_ns": self.offset_ns, "uncertainty_ms": self.offset_unc_ms},
                "command": None,
                "observed": {"status": "UNKNOWN", "note": "resolved by analysis, see analysis/observations.jsonl"}}
+        if self.schedule_ctx:
+            rec["schedule"] = dict(self.schedule_ctx)
         self.last_stdout = ""
         if argv is not None:
             rc, out, err = sh(argv, env_extra=compose_env, timeout=timeout)
@@ -159,13 +178,13 @@ class Run:
             sizes[name] = int(out.strip() or 0) if rc == 0 else None
         return sizes
 
-    def wait_for_agents(self, expected_sha, since_ns, timeout_s=15):
+    def wait_for_agents(self, expected_sha, since_ns, timeout_s=15, clients=CLIENTS):
         """Observe each agent until it has sent >= 2 requests whose runtime
-        trust hash equals the restored file. Returns per-client observation."""
+        trust hash equals the expected bundle. Returns per-client observation."""
         deadline = time.time() + timeout_s
-        seen = {c: None for c in CLIENTS}
+        seen = {c: None for c in clients}
         while time.time() < deadline and any(v is None or not v["ok"] for v in seen.values()):
-            for c in CLIENTS:
+            for c in clients:
                 recs = [r for r in self.agent_records(c) if r.get("record") == "request"
                         and r.get("ts_start_ns", 0) >= since_ns]
                 if len(recs) >= 2:
@@ -219,8 +238,7 @@ class Run:
             mode = state["trust"][c]
             self.event("client.trust_file_set", target=c, params={"mode": mode},
                        argv=self.exec_argv(c, "trust-set", mode), expected={"trust_file_mode": mode})
-            with open(os.path.join(LAB_ROOT, "pki", "bundles", f"trust-{mode}.pem"), "rb") as f:
-                expected_sha[c] = hashlib.sha256(f.read()).hexdigest()
+            expected_sha[c] = bundle_sha(mode)
         self.meta["expected_bundle_sha256"] = expected_sha
         self.log_offsets = self.server_log_sizes()
         self.meta["server_log_offsets"] = self.log_offsets
@@ -235,13 +253,53 @@ class Run:
         if not ok:
             raise SystemExit(f"restore could not be confirmed by observation: {json.dumps(seen)}")
 
+    def wait_until(self, at_s):
+        """Sleep until T0 + at_s (host monotonic). Returns lateness in ms (>= 0)."""
+        target = self.t0_host + at_s
+        now = time.monotonic()
+        if now < target:
+            time.sleep(target - now)
+            return 0.0
+        return round((now - target) * 1000, 1)
+
     def step(self, st):
         kind = st["do"]
-        if kind == "phase":
+        self.schedule_ctx = None
+        if "at_s" in st:
+            late = self.wait_until(st["at_s"])
+            self.schedule_ctx = {"at_s": st["at_s"], "late_ms": late}
+        if kind == "t0":
+            self.t0_host = time.monotonic()
+            self.marker("rotation.t0", strategy=self.scenario.get("strategy"))
+        elif kind == "phase":
             self.marker("phase.begin", label=st["label"], expect=st.get("expect", {}),
                         settle_s=st.get("settle_s", scenarios.DEFAULT_SETTLE_S))
-            time.sleep(st["hold_s"])
+            if "until_s" in st:
+                self.wait_until(st["until_s"])
+            else:
+                time.sleep(st["hold_s"])
             self.marker("phase.end", label=st["label"])
+        elif kind == "apply":
+            # One "apply" = the client's controlled trust update (docs/13 §2):
+            # file replacement, then (startup_only clients) an immediate restart
+            # so that file (L2) and runtime (L3) change together.
+            self.event("client.trust_file_set", target=st["client"],
+                       params={"mode": st["mode"], "apply": True},
+                       argv=self.exec_argv(st["client"], "trust-set", st["mode"]),
+                       expected={"trust_file_mode": st["mode"]})
+            if st.get("restart"):
+                self.event("client.restart", target=st["client"], params={"apply": True, "mode": st["mode"]},
+                           argv=["docker", "compose", "restart", st["client"]],
+                           compose_env=self.agent_env("agent"),
+                           expected={"new_process": True, "runtime_mode": st["mode"]})
+        elif kind == "gate_runtime":
+            exp = {c: bundle_sha(st["mode"]) for c in st["clients"]}
+            seen = self.wait_for_agents(exp, self.vm(time.time_ns()), timeout_s=st.get("timeout_s", 10),
+                                        clients=st["clients"])
+            ok = all(v and v["ok"] for v in seen.values())
+            self.marker("gate.confirmed" if ok else "gate.failed", mode=st["mode"], observed=seen)
+            if not ok:
+                raise GateFailed(f"runtime gate {st['mode']} not confirmed: {json.dumps(seen)}")
         elif kind == "server_cert":
             self.event("server.switch_cert", target="server", params={"profile": st["profile"]},
                        argv=self.exec_argv("server", "switch-cert", st["profile"]),
@@ -265,6 +323,7 @@ class Run:
         elif kind == "diag":
             for c in st["clients"]:
                 self.diag(c, st.get("label"))
+                self.schedule_ctx = None  # only the first diag of the step is "scheduled"
         elif kind == "classification_checks":
             self.classification_checks()
         else:
@@ -342,12 +401,28 @@ class Run:
 
 
 
-def git_state():
+CODE_PATHS = ["docker", "config", "compose.yaml", "scripts", "experiments", "Makefile"]
+
+
+def git_state(run_dir=None):
+    """Commit + dirty flag. If code paths differ from HEAD, the exact diff is
+    saved as <run_dir>/code.patch so an uncommitted run stays reproducible."""
     rc, head, _ = sh(["git", "rev-parse", "HEAD"])
     rc2, st, _ = sh(["git", "status", "--porcelain"])
-    return {"commit": head.strip() if rc == 0 else None,
-            "dirty": bool(st.strip()) if rc2 == 0 else None,
-            "dirty_files": st.strip().splitlines()[:50] if rc2 == 0 else None}
+    g = {"commit": head.strip() if rc == 0 else None,
+         "dirty": bool(st.strip()) if rc2 == 0 else None,
+         "dirty_files": st.strip().splitlines()[:50] if rc2 == 0 else None}
+    if run_dir:
+        rc3, patch, _ = sh(["git", "diff", "HEAD", "--", *CODE_PATHS])
+        rc4, untracked, _ = sh(["git", "ls-files", "--others", "--exclude-standard", "--", *CODE_PATHS])
+        g["code_dirty"] = bool(patch.strip() or untracked.strip())
+        g["code_untracked"] = untracked.split()
+        if patch.strip():
+            with open(os.path.join(run_dir, "code.patch"), "w") as f:
+                f.write(patch)
+            g["code_patch"] = "code.patch"
+            g["code_patch_sha256"] = hashlib.sha256(patch.encode()).hexdigest()
+    return g
 
 
 def versions():
@@ -366,10 +441,10 @@ def versions():
 
 def cmd_run(args):
     scenario = scenarios.get(args.scenario)
-    run = Run(scenario, args.rate)
+    run = Run(scenario, args.rate, tag=args.tag)
     print(f"[labctl] run {run.run_id}", file=sys.stderr)
     run.meta["started_at_host"] = iso(time.time_ns())
-    run.meta["git"] = git_state()
+    run.meta["git"] = git_state(run.dir)
     t_wall0 = time.time()
     try:
         run.preflight(args.skip_safety)
@@ -379,9 +454,13 @@ def cmd_run(args):
         run.event("clock.sync", params=cs, kind="clock")
         run.meta["versions"] = versions()
         run.restore(scenario["initial"])
-        for st in scenario["steps"]:
-            print(f"[labctl]   step {st['do']} {st.get('label', '')}", file=sys.stderr)
-            run.step(st)
+        try:
+            for st in scenario["steps"]:
+                print(f"[labctl]   step {st['do']} {st.get('label', '')}", file=sys.stderr)
+                run.step(st)
+        except GateFailed as gf:  # keep collecting: the run is recorded as invalid
+            run.meta["aborted_steps"] = str(gf)
+            print(f"[labctl] {gf}; remaining steps skipped", file=sys.stderr)
         cs2 = clock_sync()
         run.meta["clock_sync_end"] = cs2
         run.event("clock.sync", params=cs2, kind="clock")
@@ -412,8 +491,12 @@ def main():
     r.add_argument("scenario")
     r.add_argument("--rate", type=float, default=2.0, help="requests per second per client (default 2)")
     r.add_argument("--skip-safety", action="store_true")
+    r.add_argument("--tag", help="suffix for the run id, e.g. pilot")
     a = sub.add_parser("analyze")
     a.add_argument("run_dir")
+    c = sub.add_parser("compare")
+    c.add_argument("--out", required=True)
+    c.add_argument("run_dirs", nargs="+")
     sub.add_parser("clock")
     sub.add_parser("list")
     args = ap.parse_args()
@@ -423,6 +506,8 @@ def main():
         with open(os.path.join(args.run_dir, "run.json")) as f:
             meta = json.load(f)
         return analyze.analyze(args.run_dir, scenarios.get(meta["scenario"]))
+    if args.cmd == "compare":
+        return analyze.compare(args.run_dirs, args.out)
     if args.cmd == "clock":
         print(json.dumps(clock_sync(), indent=2))
         return 0

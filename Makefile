@@ -1,4 +1,4 @@
-.PHONY: help pki rebuild verify inspect clean up down ps baseline safety tls-check measure-check clock
+.PHONY: help pki rebuild verify inspect clean up down ps baseline safety tls-check measure-check clock e1 e1-order e2 phase3b-compare
 
 help:
 	@echo "make pki      - build OLD + NEW hierarchies, trust bundles, then verify"
@@ -18,6 +18,10 @@ help:
 	@echo "Phase 3A (measurement framework):"
 	@echo "make measure-check - framework validation scenario (results/runs/<run_id>/)"
 	@echo "make clock         - measure host <-> Docker VM clock offset"
+	@echo ""
+	@echo "Phase 3B (E1/E2, docs/13):"
+	@echo "make e1 | e1-order | e2   - one run of E1 Big Bang / E1' clients-first / E2 Dual Trust"
+	@echo "make phase3b-compare      - compare all E1/E2 runs -> results/phase3b/comparison.md"
 
 pki:
 	@./scripts/init-pki.sh
@@ -63,3 +67,16 @@ measure-check:
 
 clock:
 	@python3 -B experiments/framework/labctl.py clock
+
+# ---- Phase 3B: E1 / E2 (docs/13) ----
+e1:
+	@python3 -B experiments/framework/labctl.py run e1-bigbang
+
+e1-order:
+	@python3 -B experiments/framework/labctl.py run e1-clients-first
+
+e2:
+	@python3 -B experiments/framework/labctl.py run e2-dual-trust
+
+phase3b-compare:
+	@python3 -B experiments/framework/labctl.py compare --out results/phase3b $$(ls -d results/runs/*-e1-* results/runs/*-e2-* 2>/dev/null)
