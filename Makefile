@@ -1,4 +1,4 @@
-.PHONY: help pki rebuild verify inspect clean up down ps baseline safety tls-check
+.PHONY: help pki rebuild verify inspect clean up down ps baseline safety tls-check measure-check clock
 
 help:
 	@echo "make pki      - build OLD + NEW hierarchies, trust bundles, then verify"
@@ -14,6 +14,10 @@ help:
 	@echo "make baseline   - run the 6-condition baseline (results/baseline/)"
 	@echo "make safety     - isolation / verification / trust-store safety checks"
 	@echo "make tls-check  - host-side openssl s_client check with all 3 bundles"
+	@echo ""
+	@echo "Phase 3A (measurement framework):"
+	@echo "make measure-check - framework validation scenario (results/runs/<run_id>/)"
+	@echo "make clock         - measure host <-> Docker VM clock offset"
 
 pki:
 	@./scripts/init-pki.sh
@@ -52,3 +56,10 @@ safety:
 
 tls-check:
 	@for m in old dual new; do ./scripts/check-tls.sh $$m || true; echo; done
+
+# ---- Phase 3A: measurement framework ----
+measure-check:
+	@python3 -B experiments/framework/labctl.py run framework-check
+
+clock:
+	@python3 -B experiments/framework/labctl.py clock

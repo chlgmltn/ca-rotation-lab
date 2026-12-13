@@ -37,16 +37,20 @@ check "tls-probe refuses www.example.com" "refusing non-lab host" "$(x client-a 
 check "tls-check refuses www.example.com" "refusing non-lab host" "$(x client-a tls-check www.example.com 2>&1)"
 
 echo; echo "## 3. Hostname verification (trusted chain, name not in SAN)"
-check "tls-probe: mismatch.rotation.test fails with 62" '"verify_code": 62' "$(x client-b tls-probe --host mismatch.rotation.test 2>&1)"
+# Phase 3A: trust stores now persist, so this section must not depend on
+# whatever mode a client was left in. It uses the read-only dual catalogue
+# bundle explicitly (trusts both chains, changes no client state).
+DUAL=/lab/bundles/trust-dual.pem
+check "tls-probe: mismatch.rotation.test fails with 62" '"verify_code": 62' "$(x client-b tls-probe --host mismatch.rotation.test --cafile $DUAL 2>&1)"
 # mismatch.rotation.test is served the trusted certificate, but is not in its SAN.
 check "openssl: mismatch.rotation.test fails with 62" "Verify return code: 62" \
   "$(x client-b sh -c 'openssl s_client -connect mismatch.rotation.test:443 -servername mismatch.rotation.test \
-      -verify_hostname mismatch.rotation.test -CAfile /lab/trust/ca-bundle.pem -verify_return_error </dev/null 2>&1 \
+      -verify_hostname mismatch.rotation.test -CAfile /lab/bundles/trust-dual.pem -verify_return_error </dev/null 2>&1 \
       | grep -E "verify error|Verify return code"')"
 check "python: mismatch.rotation.test fails with 62" "62 Hostname mismatch" \
   "$(x client-b python -c '
 import ssl, socket
-ctx = ssl.create_default_context(cafile="/lab/trust/ca-bundle.pem")
+ctx = ssl.create_default_context(cafile="/lab/bundles/trust-dual.pem")
 s = socket.create_connection(("mismatch.rotation.test", 443))
 try:
     ctx.wrap_socket(s, server_hostname="mismatch.rotation.test"); print("CONNECTED")
@@ -75,12 +79,16 @@ except ssl.SSLCertVerificationError as e:
     print(e.verify_code, e.verify_message)' 2>&1)"
 
 echo; echo "## 6. Trust stores are per client"
+# Phase 3A: stores persist, so switch client-a to a mode DIFFERENT from its
+# current one and then restore exactly the previous mode (not a fixed value).
 before_b="$(x client-b trust-set status 2>&1 | head -1)"
-x client-a trust-set new >/dev/null 2>&1
-check "after client-a -> new, client-a reports new" "client=client-a trust_mode=new" "$(x client-a trust-set status 2>&1 | head -1)"
+prev_a="$(x client-a sh -c 'cat /lab/trust/mode' 2>/dev/null | tr -d '\r')"
+[ "$prev_a" = new ] && probe_mode=old || probe_mode=new
+x client-a trust-set "$probe_mode" >/dev/null 2>&1
+check "after client-a -> $probe_mode, client-a reports $probe_mode" "client=client-a trust_mode=$probe_mode" "$(x client-a trust-set status 2>&1 | head -1)"
 check "client-b is unaffected" "$before_b" "$(x client-b trust-set status 2>&1 | head -1)"
-x client-a trust-set old >/dev/null 2>&1
-check "client-a restored to old" "client=client-a trust_mode=old" "$(x client-a trust-set status 2>&1 | head -1)"
+x client-a trust-set "$prev_a" >/dev/null 2>&1
+check "client-a restored to its previous mode ($prev_a)" "client=client-a trust_mode=$prev_a" "$(x client-a trust-set status 2>&1 | head -1)"
 
 echo; echo "## 7. No CA private key inside any container"
 check "server holds only its own two server keys" "/etc/nginx/tls/new/privkey.pem" \

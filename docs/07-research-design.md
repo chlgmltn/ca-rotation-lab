@@ -29,9 +29,40 @@ OpenSSL로 분산 서비스 환경의 **계획된 Root CA 교체** 장애를 재
 **운영상 제약**이다. 서버 인증서를 바꾸는 쪽과 그 서버를 신뢰하는 클라이언트를 갱신하는 쪽이 다르면, 한 번의 명령으로
 모든 신뢰 관계를 동시에 바꿀 수 없다.
 
-> ⚠️ 2026-12-13 기준, 자동 수집 도구로는 이 글의 본문을 가져오지 못했다 (탐색 메뉴만 반환됨).
-> 따라서 이 문서는 글의 구체적인 단계, 일정, 책임 분담을 인용하지 않는다. 블로그나 보고서에 EKS 사례를 구체적으로
-> 쓰기 전에 원문을 직접 읽고 §2.3 표의 "EKS 측 근거" 열을 채워야 한다 (TODO).
+> ⚠️ 2026-12-13 기준, 자동 수집 도구로는 이 블로그 글의 본문을 가져오지 못했다 (탐색 메뉴만 반환됨).
+> 이 글은 인용하지 않는다. EKS 관련 근거는 아래 §2.1.1의 AWS 공식 문서에서만 가져온다.
+
+#### 2.1.1 AWS 공식 문서에서 확인한 내용 (2026-12-13 보완)
+
+참고: [Rotate the EKS cluster certificate authority (CA)](https://docs.aws.amazon.com/eks/latest/userguide/certificate-authority-rotation.html)
+
+**확인 범위**: 자동 수집으로 페이지 약 68,000자 중 앞부분 약 40,000자만 원문 그대로 확보했다. 나머지는 요약본만 얻었다.
+**아래에는 원문으로 확인한 내용만 적는다.** 요약본에만 있던 내용(예: in-cluster 컨트롤러 재시작 필요 여부,
+webhook·service account 관련 언급, CA 유효기간 수치)은 인용하지 않으며, 쓰려면 원문을 직접 확인해야 한다 (TODO).
+페이지의 최종 수정일은 확보한 텍스트에 없었다.
+
+| 항목 | 원문에서 확인한 내용 |
+|---|---|
+| 교체 대상 | API 서버 인증서를 서명하는 클러스터 CA. CA는 "finite validity period"를 가진다 |
+| 시작 주체 | 고객이 언제든 시작할 수 있다. "If you do not initiate CA rotation yourself, we will automatically append a successor CA and activate it before the outgoing CA expires" |
+| 단계 1 Append | "A successor CA is appended to the EKS cluster. From this point, the EKS cluster trusts both…" 인증서 서명은 여전히 기존(outgoing) CA가 한다 |
+| 단계 2 Distribute | AWS가 관리형 구성 요소(control plane, Auto Mode, Fargate 노드)가 두 CA를 모두 신뢰하도록 갱신한다. `distributionStatus`가 `COMPLETE`가 되기 전에는 활성화할 수 없다 |
+| 단계 3 Activate | 새(successor) CA로 서명한다. "The outgoing CA remains trusted but is no longer used for signing." 활성화 후 제한된 기간 동안 롤백할 수 있다 |
+| Dual Trust 기간 | "the time between appending a successor CA (Stage 1) and retiring the outgoing CA". **기간의 길이와 기존 CA가 정확히 언제 신뢰에서 빠지는지는 확보한 원문에 없다** |
+| 고객 책임 | 외부 클라이언트(워크스테이션, **CI/CD**, 모니터링, 자동화)와 고객이 관리하는 워커 노드(managed node group, Karpenter, self-managed, hybrid)를 **활성화 전에** successor CA를 신뢰하도록 갱신한 뒤 활성화한다 |
+| 갱신 방식 예 | kubeconfig는 `aws eks update-kubeconfig`, 자체 kubeconfig를 가진 CI/CD는 `certificate-authority-data` 갱신. managed node group은 버전 업데이트 또는 새 launch template 필요("AWS does not merge user data") |
+| 갱신 누락 시 | "Nodes not updated before the successor CA is activated will lose connectivity to the EKS cluster's API server until they are replaced or CA rollback is performed." 갱신하지 않은 클라이언트는 "will not be able to establish a connection" |
+| 롤백 | "CA rollback is available to restore connectivity while you complete the remaining updates." (제한된 기간) |
+| 알림 | 만료 약 2.5년 전부터 단계별 알림 일정이 있다 (AWS Health, Cluster Insights, email, EventBridge) |
+
+**이 실험에 가져오는 점** (해석이며 EKS 동작에 대한 주장이 아니다)
+
+1. Dual Trust는 실제 운영 모델의 중심이다. Append(신뢰 추가) → Distribute(신뢰 배포) → Activate(서명 전환) →
+   기존 CA retire의 순서는 E2의 ①→②→③과 같은 구조다.
+2. 관리형 구성 요소의 배포는 `distributionStatus`로 게이트하지만, **고객 관리 구성 요소(CI/CD 포함)의 갱신은 고객 책임**이다.
+   배포 상태가 모든 클라이언트의 실제 신뢰 상태를 대변하지 않을 수 있다는 E3a/E3b/E6의 문제의식과 맞닿아 있다.
+3. 갱신이 누락된 클라이언트는 활성화 이후 연결이 끊긴다. 복구 수단은 교체(재시작) 또는 롤백이다. 롤백이 연결을 복구할 수
+   있는 이유는 활성화 후에도 기존 CA가 신뢰 상태로 남아 있기 때문이다 (E4-1과 같은 구조).
 
 ### 2.2 설정 파일 변경과 애플리케이션 반영은 별개다
 
@@ -57,7 +88,7 @@ OpenSSL로 분산 서비스 환경의 **계획된 Root CA 교체** 장애를 재
 | 환경변수·시작 시 로딩 | 프로세스 시작 시 1회 로딩 정책 (Client B) | Pod 재시작 필요에 해당 |
 | 배포 누락 / `subPath` 고정 | 특정 클라이언트에 배포가 도달하지 않음 (Client C, E3a) | |
 | 배포 완료 보고 | 배포 기록(ledger)의 상태 | "선언된 상태" |
-| EKS 측 근거 | (원문 확인 후 기입) | TODO, §2.1 |
+| EKS 측 근거 | Append / Distribute / Activate / retire 순서. 관리형 배포는 `distributionStatus`로 게이트하고, CI/CD 등 고객 관리 클라이언트는 고객 책임. 미갱신 시 활성화 후 연결 상실 | §2.1.1 (원문 확인분만) |
 
 **재현이 아니라 모델링이다.** 결과는 "이런 제약이 있으면 이런 현상이 생긴다"를 보이는 것이며, EKS나 Kubernetes 제품의
 실제 동작을 주장하지 않는다.
@@ -147,14 +178,18 @@ OpenSSL로 분산 서비스 환경의 **계획된 Root CA 교체** 장애를 재
 ### E4. 롤백 검증
 
 - **E4-1**: E2 단계 ②(서버 NEW, 클라이언트 dual) 후 서버를 OLD로 롤백 → **H4-1**: 모든 클라이언트 무중단.
-- **E4-2**: E2 단계 ③(클라이언트 new-only) 후 서버를 OLD로 롤백 → **H4-2**: new-only로 반영된 클라이언트 전원이 `20`으로 실패한다. 단, ③이 아직 반영되지 않은 클라이언트(예: 재시작 전의 B)는 오히려 성공한다.
+- **E4-2**: E2 단계 ③(클라이언트 new-only) 후 서버를 OLD로 롤백
+  - **H4-2 (2026-12-13 개정, §10 R1)**: 기존 CA를 신뢰에서 제거한 상태에서 서버 인증서만 기존 인증서로 되돌리면, 해당 클라이언트는 **기존 CA에 대한 신뢰를 복원하기 전까지** TLS 검증에 실패(`20`)할 것으로 예상한다. 서버 롤백만으로는 복구되지 않고, 클라이언트 신뢰 복원(파일 갱신, `startup_only`는 재시작까지)이 반영된 시점에 복구된다. 기존 CA 제거가 아직 런타임에 반영되지 않은 클라이언트(예: 재시작 전의 B)는 실패하지 않을 것으로 예상한다.
+  - ~~(원안, fd1b412) new-only로 반영된 클라이언트 전원이 `20`으로 실패한다. 단, ③이 아직 반영되지 않은 클라이언트(예: 재시작 전의 B)는 오히려 성공한다.~~
 - **H4**: 롤백 가능 여부는 L3 기준 "OLD ∈ R(c)"로 정확히 예측된다.
 
 ### E5. 관측 비교 (E1~E4 데이터 재사용)
 
 - **소스**: (a) 클라이언트 로그 (JSONL), (b) nginx access log, (c) nginx error log.
-- **H5-1**: 신뢰 장애는 access log에 **요청으로 기록되지 않는다**. HTTP 상태 코드 기반 지표(5xx 비율)로는 보이지 않고, 요청 수 감소로만 간접적으로 드러난다.
-- **H5-2**: error log에는 `alert unknown ca (48)`로 남지만 **info 레벨**이다. nginx 기본 `error_log` 레벨에서는 보이지 않는다. (Phase 2는 info로 설정했다. E5에서 기본 레벨 조건을 추가해 확인한다.)
+- **H5-1 (2026-12-13 개정, §10 R2)**: TLS 인증서 검증 실패는 HTTP 요청이 만들어지기 전에 끝나므로 **HTTP access log에 기록되지 않는다**. 따라서 HTTP 응답(상태 코드) 기반 모니터링만으로는 장애가 탐지되지 않을 수 있다.
+- **H5-2 (2026-12-13 개정, §10 R2)**: TLS 오류 로그(nginx error log)에서는 일부 실패를 관측할 수 있다. 다만 **관측 범위와 상세 원인 파악 가능성은 로그 설정(예: error_log 레벨)과 클라이언트 동작(예: 실패 시 어떤 alert를 보내는지)에 따라 달라질 수 있다.** E5에서 로그 레벨 조건별로 무엇이 남고 무엇이 남지 않는지 측정한다.
+  - ~~(원안 H5-1, fd1b412) 신뢰 장애는 access log에 요청으로 기록되지 않는다. HTTP 상태 코드 기반 지표(5xx 비율)로는 보이지 않고, 요청 수 감소로만 간접적으로 드러난다.~~
+  - ~~(원안 H5-2, fd1b412) error log에는 `alert unknown ca (48)`로 남지만 info 레벨이다. nginx 기본 `error_log` 레벨에서는 보이지 않는다.~~
 - **H5-3**: 서버 로그만으로는 "어느 서비스가 왜" 실패했는지 직접 알 수 없다. 클라이언트 IP만 남고 verify code는 남지 않는다. 클라이언트 로그만이 `verify_code=20`과 서비스 이름을 함께 준다.
 - **판정**: 장애별·소스별 가시성 표와 탐지 지연.
 
@@ -210,4 +245,12 @@ OpenSSL로 분산 서비스 환경의 **계획된 Root CA 교체** 장애를 재
 
 | 날짜 | 변경 | 이유 |
 |---|---|---|
-| 2026-12-13 | 최초 작성 (Phase 1~2 완료 후 설계 변경 반영) | 단순 Rotation 구현에서 Availability/Safety/Observability 분석 및 Readiness Validator로 목표 확장 |
+| 2026-12-13 | 최초 작성 (Phase 1~2 완료 후 설계 변경 반영). **사전 등록 기준점 = 커밋 `fd1b412`** | 단순 Rotation 구현에서 Availability/Safety/Observability 분석 및 Readiness Validator로 목표 확장 |
+| 2026-12-13 (R1) | H4-2 개정 (원안은 E4 절에 취소선으로 보존) | 원안은 "new-only 클라이언트가 실패한다"는 결과만 적었고, **복구 조건**(서버 롤백만으로는 부족하며 기존 CA 신뢰 복원이 런타임에 반영돼야 함)을 명시하지 않았다. Safety 관점의 판정 기준을 분명히 하기 위한 보완이다 |
+| 2026-12-13 (R2) | H5-1, H5-2 개정 (원안은 E5 절에 취소선으로 보존) | 원안 H5-2는 "nginx 기본 레벨에서는 보이지 않는다"고 **단정**했으나, 이는 로그 레벨 설정과 클라이언트의 alert 동작에 좌우되는 문제다. 관측 가능 범위를 실험으로 측정하는 질문으로 바꾸고, H5-1은 "HTTP 응답 기반 모니터링만으로는 탐지되지 않을 수 있다"로 범위를 좁혔다 |
+| 2026-12-13 | §2.1.1 AWS 공식 문서 내용 추가, §2.3 "EKS 측 근거" 기입 | 원문으로 확인한 범위만 기록. 블로그 글은 본문을 확보하지 못해 인용하지 않음 |
+
+**R1·R2가 결과를 본 뒤의 수정이 아님을 밝힌다.** 두 개정은 2026-12-13, Phase 3A 착수 시점의 사용자 설계 검토에 따른 것이다.
+이 시점까지 실행한 것은 E0(Phase 2 Baseline, 2026-12-13 14:55)과 그 회귀 재실행, 그리고 Phase 3A의 **측정 프레임워크 검증 실행**
+(`framework-check`)뿐이다. E1~E6은 한 번도 실행하지 않았다. `framework-check`는 E0 행렬과 클라이언트 로딩 정책에서 결과가
+정해지는 조건만 사용하며, 롤백(E4)이나 로그 레벨 비교(E5)를 수행하지 않는다. 원안은 커밋 `fd1b412`에 그대로 남아 있다.

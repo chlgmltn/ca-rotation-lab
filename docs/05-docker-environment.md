@@ -14,6 +14,9 @@ make tls-check  # 호스트에서 openssl s_client 로 old/dual/new 번들 각�
 make down
 ```
 
+> **2026-12-13 Phase 3A 변경**: 클라이언트 신뢰 저장소는 tmpfs에서 클라이언트별 named volume으로 바뀌었다. 재시작해도 파일이 유지되며,
+> 볼륨이 비어 있을 때만 `TRUST_MODE`로 초기화된다. 아래 본문은 Phase 2 당시의 설명이다. 현재 정책은 [10 §3](10-measurement-framework.md#3-신뢰-저장소-유지-정책).
+
 ## 1. 아키텍처
 
 ```mermaid

@@ -1,0 +1,80 @@
+{
+ "framework_validation": false,
+ "restore_verified": true,
+ "classification_checks_ok": false,
+ "failed_commands": [],
+ "server_log_correlation": {
+  "access_lines": 223,
+  "requests_with_http_response": 223,
+  "of_which_exactly_one_access_line": 223,
+  "requests_without_http_response": 148,
+  "of_which_with_access_line": 0,
+  "access_lines_not_in_requests": 0,
+  "of_which_classification_checks": 0
+ },
+ "quality": {
+  "client-a": {
+   "requests": 123,
+   "span_s": 67.5,
+   "effective_rate_hz": 1.807,
+   "missed_ticks": 13,
+   "gaps_over_2x_interval": 2,
+   "max_gap_ms": 5009.7,
+   "processes": 1,
+   "null_runtime_trust": 0,
+   "outcomes": {
+    "ok": 105,
+    "tls_verify_error:20": 17,
+    "connect_error": 1
+   }
+  },
+  "client-b": {
+   "requests": 125,
+   "span_s": 67.8,
+   "effective_rate_hz": 1.829,
+   "missed_ticks": 11,
+   "gaps_over_2x_interval": 2,
+   "max_gap_ms": 5011.1,
+   "processes": 2,
+   "null_runtime_trust": 0,
+   "outcomes": {
+    "ok": 78,
+    "tls_verify_error:20": 45,
+    "timeout": 1,
+    "connect_error": 1
+   }
+  },
+  "client-c": {
+   "requests": 123,
+   "span_s": 67.5,
+   "effective_rate_hz": 1.807,
+   "missed_ticks": 13,
+   "gaps_over_2x_interval": 2,
+   "max_gap_ms": 5011.8,
+   "processes": 1,
+   "null_runtime_trust": 0,
+   "outcomes": {
+    "tls_verify_error:20": 82,
+    "ok": 40,
+    "connect_error": 1
+   }
+  }
+ },
+ "error_log_by_client": {
+  "client-c": {
+   "tls_alert_unknown_ca": 84
+  },
+  "client-a": {
+   "client_closed": 1,
+   "tls_alert_unknown_ca": 17
+  },
+  "client-b": {
+   "client_closed": 1,
+   "tls_alert_unknown_ca": 48,
+   "other": 1
+  },
+  "-": {
+   "other": 33
+  }
+ }
+}

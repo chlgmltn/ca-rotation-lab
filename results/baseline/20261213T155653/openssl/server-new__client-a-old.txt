@@ -1,0 +1,12 @@
+client=client-a trust_mode=old target=service.rotation.test:443
+depth=1 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2), CN=CA Rotation Lab NEW Intermediate CA G2
+verify error:num=20:unable to get local issuer certificate
+ 0 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2) server, CN=service.rotation.test
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2), CN=CA Rotation Lab NEW Intermediate CA G2
+ 1 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2), CN=CA Rotation Lab NEW Intermediate CA G2
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=NEW hierarchy (G2), CN=CA Rotation Lab NEW Root CA G2
+Verification error: unable to get local issuer certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 20 (unable to get local issuer certificate)
+openssl_exit=1

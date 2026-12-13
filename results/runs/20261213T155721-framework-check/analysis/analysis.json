@@ -1,0 +1,96 @@
+{
+ "framework_validation": true,
+ "restore_verified": true,
+ "classification_checks_ok": true,
+ "failed_commands": [],
+ "server_log_correlation": {
+  "access_lines": 242,
+  "requests_with_http_response": 240,
+  "of_which_exactly_one_access_line": 240,
+  "requests_without_http_response": 146,
+  "of_which_with_access_line": 0,
+  "access_lines_not_in_requests": 2,
+  "of_which_classification_checks": 2,
+  "unknown_ca_reconciliation": {
+   "client-a": {
+    "error_log_unknown_ca": 17,
+    "client_side_verify_failures": 17,
+    "reconciled": true
+   },
+   "client-b": {
+    "error_log_unknown_ca": 33,
+    "client_side_verify_failures": 33,
+    "reconciled": true
+   },
+   "client-c": {
+    "error_log_unknown_ca": 84,
+    "client_side_verify_failures": 84,
+    "reconciled": true
+   }
+  }
+ },
+ "quality": {
+  "client-a": {
+   "requests": 129,
+   "span_s": 68.0,
+   "effective_rate_hz": 1.882,
+   "missed_ticks": 8,
+   "gaps_over_2x_interval": 4,
+   "max_gap_ms": 1506.4,
+   "processes": 1,
+   "null_runtime_trust": 0,
+   "outcomes": {
+    "ok": 108,
+    "tls_verify_error:20": 17,
+    "connect_error": 4
+   }
+  },
+  "client-b": {
+   "requests": 128,
+   "span_s": 67.8,
+   "effective_rate_hz": 1.872,
+   "missed_ticks": 8,
+   "gaps_over_2x_interval": 4,
+   "max_gap_ms": 1507.3,
+   "processes": 2,
+   "null_runtime_trust": 0,
+   "outcomes": {
+    "ok": 91,
+    "tls_verify_error:20": 32,
+    "connect_error": 5
+   }
+  },
+  "client-c": {
+   "requests": 129,
+   "span_s": 68.0,
+   "effective_rate_hz": 1.882,
+   "missed_ticks": 8,
+   "gaps_over_2x_interval": 4,
+   "max_gap_ms": 1507.6,
+   "processes": 1,
+   "null_runtime_trust": 0,
+   "outcomes": {
+    "tls_verify_error:20": 83,
+    "ok": 41,
+    "connect_error": 5
+   }
+  }
+ },
+ "error_log_by_client": {
+  "client-c": {
+   "tls_alert_unknown_ca": 84
+  },
+  "client-a": {
+   "client_closed": 1,
+   "tls_alert_unknown_ca": 17
+  },
+  "client-b": {
+   "client_closed": 1,
+   "other": 1,
+   "tls_alert_unknown_ca": 33
+  },
+  "-": {
+   "other": 33
+  }
+ }
+}

@@ -11,7 +11,14 @@ pki/new/
 pki/bundles/
 
 # ---- Experiment output ----
+# Raw logs are excluded by default; see docs/12-evidence-retention.md.
 results/**/*.log
+# Phase 3A: raw server logs retained for selected runs only (docs/12 §3).
+# raw/*.log (agent stdout) stays excluded everywhere: it is a lossless
+# superset of requests.jsonl + events.jsonl (verified, docs/12 §2).
+!results/runs/20261213T154824-framework-check/server-logs/*.log
+!results/runs/20261213T155133-framework-check/server-logs/*.log
+!results/runs/20261213T155721-framework-check/server-logs/*.log
 
 # ---- OS / editor ----
 .DS_Store

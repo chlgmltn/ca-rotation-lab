@@ -1,0 +1,60 @@
+{
+ "framework_validation": false,
+ "restore_verified": true,
+ "classification_checks_ok": true,
+ "failed_commands": [],
+ "server_log_correlation": {
+  "access_lines": 242,
+  "requests_with_http_response": 0,
+  "of_which_exactly_one_access_line": 0,
+  "requests_without_http_response": 0,
+  "of_which_with_access_line": 0,
+  "access_lines_not_in_requests": 242,
+  "of_which_classification_checks": 2,
+  "unknown_ca_reconciliation": {
+   "client-a": {
+    "error_log_unknown_ca": 17,
+    "client_side_verify_failures": 0,
+    "reconciled": false
+   },
+   "client-b": {
+    "error_log_unknown_ca": 33,
+    "client_side_verify_failures": 1,
+    "reconciled": false
+   },
+   "client-c": {
+    "error_log_unknown_ca": 85,
+    "client_side_verify_failures": 1,
+    "reconciled": false
+   }
+  }
+ },
+ "quality": {
+  "client-a": {
+   "requests": 0
+  },
+  "client-b": {
+   "requests": 0
+  },
+  "client-c": {
+   "requests": 0
+  }
+ },
+ "error_log_by_client": {
+  "client-c": {
+   "tls_alert_unknown_ca": 85
+  },
+  "client-a": {
+   "client_closed": 1,
+   "tls_alert_unknown_ca": 17
+  },
+  "client-b": {
+   "client_closed": 1,
+   "other": 1,
+   "tls_alert_unknown_ca": 33
+  },
+  "-": {
+   "other": 33
+  }
+ }
+}

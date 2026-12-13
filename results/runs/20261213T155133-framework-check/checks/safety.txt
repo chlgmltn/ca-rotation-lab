@@ -1,0 +1,20 @@
+restored to its previous mode (old)
+       | client=client-a trust_mode=old
+
+## 7. No CA private key inside any container
+  PASS server holds only its own two server keys
+       | /etc/nginx/tls/new/privkey.pem
+       | /etc/nginx/tls/old/privkey.pem
+  PASS client-a has no private key files
+       | private_key_files=0
+  PASS client-b has no private key files
+       | private_key_files=0
+  PASS client-c has no private key files
+       | private_key_files=0
+
+## 8. Published port is loopback-only
+  PASS server port bound to 127.0.0.1 only
+       | 127.0.0.1:8443->443/tcp
+
+## Summary
+failures: 0

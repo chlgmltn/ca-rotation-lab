@@ -30,11 +30,16 @@ def is_lab_host(host: str) -> bool:
     return host in ALLOWED_HOSTS or host.endswith(ALLOWED_SUFFIX)
 
 
-def build_context(cafile: str) -> ssl.SSLContext:
-    # With cafile given, create_default_context loads ONLY that file
+def build_context(cafile: str = None, *, cadata: str = None) -> ssl.SSLContext:
+    # With cafile or cadata given, create_default_context loads ONLY that
     # (load_default_certs() is not called). On Python 3.13 it also enables
     # VERIFY_X509_STRICT.
-    ctx = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=cafile)
+    # cadata (Phase 3A) lets the resident agent trust exactly the bytes it has
+    # already hashed, so the recorded runtime_sha256 cannot drift from the
+    # anchors actually loaded.
+    if (cafile is None) == (cadata is None):
+        raise ValueError("exactly one of cafile / cadata is required")
+    ctx = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=cafile, cadata=cadata)
     ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     assert ctx.verify_mode == ssl.CERT_REQUIRED, "certificate verification must be on"
     assert ctx.check_hostname, "hostname verification must be on"
