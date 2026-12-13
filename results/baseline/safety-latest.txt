@@ -1,4 +1,4 @@
-# Phase 2 safety checks (2026-12-13 15:57:24 KST)
+# Phase 2 safety checks (2026-12-13 16:10:13 KST)
 
 ## 1. Clients have no route outside Docker (labnet is internal)
   PASS no outbound TCP / no external DNS from client-a
@@ -13,7 +13,7 @@
 
 ## 3. Hostname verification (trusted chain, name not in SAN)
   PASS tls-probe: mismatch.rotation.test fails with 62
-       | {"ts": "2026-12-13T06:57:30.411+00:00", "client": "client-b", "trust_mode": null, "target": "mismatch.rotation.test:443", "ok": false, "verify": {"verify_mode": "CERT_REQUIRED", "check_hostname": true, "x509_strict": true, "cafile": "/lab/bundles/trust-dual.pem"}, "error_type": "cert_verify", "verify_code": 62, "verify_message": "Hostname mismatch, certificate is not valid for 'mismatch.rotation.test'.", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'mismatch.rotation.test'. (_ssl.c:1035)", "elapsed_ms": 6.76}
+       | {"ts": "2026-12-13T07:10:19.365+00:00", "client": "client-b", "trust_mode": null, "target": "mismatch.rotation.test:443", "ok": false, "verify": {"verify_mode": "CERT_REQUIRED", "check_hostname": true, "x509_strict": true, "cafile": "/lab/bundles/trust-dual.pem"}, "error_type": "cert_verify", "verify_code": 62, "verify_message": "Hostname mismatch, certificate is not valid for 'mismatch.rotation.test'.", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'mismatch.rotation.test'. (_ssl.c:1035)", "elapsed_ms": 6.04}
   PASS openssl: mismatch.rotation.test fails with 62
        | verify error:num=62:hostname mismatch
        | Verify return code: 62 (hostname mismatch)
@@ -22,7 +22,7 @@
 
 ## 4. Unknown SNI is refused by the server (ssl_reject_handshake)
   PASS SNI nope.rotation.test -> handshake alert
-       | 28ADBFBBFFFF0000:error:0A000458:SSL routines:ssl3_read_bytes:tlsv1 unrecognized name:ssl/record/rec_layer_s3.c:918:SSL alert number 112
+       | 280D27B9FFFF0000:error:0A000458:SSL routines:ssl3_read_bytes:tlsv1 unrecognized name:ssl/record/rec_layer_s3.c:918:SSL alert number 112
 
 ## 5. System trust store is untouched and does not contain lab Roots
   PASS client runs as unprivileged uid 10001
@@ -37,12 +37,12 @@
        | 20 unable to get local issuer certificate
 
 ## 6. Trust stores are per client
-  PASS after client-a -> old, client-a reports old
-       | client=client-a trust_mode=old
-  PASS client-b is unaffected
-       | client=client-b trust_mode=old
-  PASS client-a restored to its previous mode (new)
+  PASS after client-a -> new, client-a reports new
        | client=client-a trust_mode=new
+  PASS client-b is unaffected
+       | client=client-b trust_mode=dual
+  PASS client-a restored to its previous mode (old)
+       | client=client-a trust_mode=old
 
 ## 7. No CA private key inside any container
   PASS server holds only its own two server keys

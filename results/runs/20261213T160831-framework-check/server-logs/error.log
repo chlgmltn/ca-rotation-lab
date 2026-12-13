@@ -1,0 +1,171 @@
+2026/12/13 07:08:44 [info] 1851#1851: *355 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:45 [info] 1851#1851: *358 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:45 [info] 1851#1851: *361 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:46 [info] 1851#1851: *365 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:46 [info] 1851#1851: *368 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:47 [info] 1851#1851: *371 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:47 [info] 1851#1851: *374 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:48 [info] 1851#1851: *378 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:48 [info] 1851#1851: *381 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:49 [info] 1851#1851: *384 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:49 [info] 1851#1851: *387 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:50 [info] 1851#1851: *391 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:50 [info] 1851#1851: *394 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:51 [info] 1851#1851: *397 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:51 [info] 1851#1851: *400 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:52 [info] 1851#1851: *404 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:52 [info] 1851#1851: *407 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:53 [info] 1851#1851: *410 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:53 [info] 1851#1851: *413 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:54 [info] 1851#1851: *417 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:54 [info] 1851#1851: *418 client closed connection while waiting for request, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:08:54 [info] 1851#1851: *419 client closed connection while waiting for request, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:08:54 [info] 1851#1851: *420 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:54 [info] 1851#1851: *423 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:55 [info] 1851#1851: *428 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:55 [info] 1851#1851: *431 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:56 [info] 1851#1851: *435 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:56 [info] 1851#1851: *438 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:57 [info] 1851#1851: *441 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:57 [info] 1851#1851: *444 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:58 [info] 1851#1851: *448 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:58 [info] 1851#1851: *451 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:59 [info] 1851#1851: *454 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:08:59 [info] 1851#1851: *457 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:00 [info] 1851#1851: *460 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:00 [info] 1851#1851: *464 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:01 [info] 1851#1851: *465 handshake rejected while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:01 [notice] 1#1: signal 1 (SIGHUP) received from 1928, reconfiguring
+2026/12/13 07:09:01 [notice] 1#1: reconfiguring
+2026/12/13 07:09:01 [notice] 1#1: using the "epoll" event method
+2026/12/13 07:09:01 [notice] 1#1: start worker processes
+2026/12/13 07:09:01 [notice] 1#1: start worker process 1930
+2026/12/13 07:09:01 [notice] 1851#1851: gracefully shutting down
+2026/12/13 07:09:01 [notice] 1851#1851: exiting
+2026/12/13 07:09:01 [info] 1930#1930: *467 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:01 [notice] 1#1: signal 17 (SIGCHLD) received from 1851
+2026/12/13 07:09:01 [notice] 1#1: worker process 1851 exited with code 0
+2026/12/13 07:09:01 [notice] 1#1: signal 29 (SIGIO) received
+2026/12/13 07:09:01 [info] 1930#1930: *470 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:02 [info] 1930#1930: *474 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:02 [info] 1930#1930: *477 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:03 [info] 1930#1930: *480 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:03 [info] 1930#1930: *483 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:04 [info] 1930#1930: *486 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:04 [info] 1930#1930: *490 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:05 [info] 1930#1930: *493 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:05 [info] 1930#1930: *496 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:06 [info] 1930#1930: *498 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:06 [info] 1930#1930: *503 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:07 [info] 1930#1930: *506 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:07 [info] 1930#1930: *509 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:08 [info] 1930#1930: *512 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:08 [info] 1930#1930: *515 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:09 [info] 1930#1930: *518 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.11, server: 0.0.0.0:443
+2026/12/13 07:09:21 [notice] 1#1: signal 1 (SIGHUP) received from 2000, reconfiguring
+2026/12/13 07:09:21 [notice] 1#1: reconfiguring
+2026/12/13 07:09:21 [notice] 1#1: using the "epoll" event method
+2026/12/13 07:09:21 [notice] 1#1: start worker processes
+2026/12/13 07:09:21 [notice] 1#1: start worker process 2002
+2026/12/13 07:09:21 [notice] 1930#1930: gracefully shutting down
+2026/12/13 07:09:21 [notice] 1930#1930: exiting
+2026/12/13 07:09:21 [notice] 1#1: signal 17 (SIGCHLD) received from 1930
+2026/12/13 07:09:21 [notice] 1#1: worker process 1930 exited with code 0
+2026/12/13 07:09:21 [notice] 1#1: signal 29 (SIGIO) received
+2026/12/13 07:09:21 [info] 2002#2002: *601 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:22 [info] 2002#2002: *604 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:22 [info] 2002#2002: *608 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:23 [info] 2002#2002: *611 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:23 [info] 2002#2002: *614 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:24 [info] 2002#2002: *617 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:24 [info] 2002#2002: *621 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:25 [info] 2002#2002: *624 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:25 [info] 2002#2002: *627 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:26 [info] 2002#2002: *630 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:26 [info] 2002#2002: *633 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:27 [info] 2002#2002: *637 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:27 [info] 2002#2002: *640 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:28 [info] 2002#2002: *643 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:28 [info] 2002#2002: *646 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:29 [info] 2002#2002: *650 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:29 [info] 2002#2002: *651 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:29 [info] 2002#2002: *654 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:30 [info] 2002#2002: *656 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:30 [info] 2002#2002: *657 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:30 [info] 2002#2002: *659 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:31 [info] 2002#2002: *661 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:31 [info] 2002#2002: *663 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:31 [info] 2002#2002: *664 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:31 [info] 2002#2002: *666 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:32 [info] 2002#2002: *667 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:32 [info] 2002#2002: *669 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:32 [info] 2002#2002: *670 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:32 [info] 2002#2002: *672 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:33 [info] 2002#2002: *674 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:33 [info] 2002#2002: *676 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:33 [info] 2002#2002: *677 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:33 [info] 2002#2002: *679 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:34 [info] 2002#2002: *680 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:34 [info] 2002#2002: *682 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:34 [info] 2002#2002: *683 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:34 [info] 2002#2002: *685 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:35 [info] 2002#2002: *687 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:35 [info] 2002#2002: *689 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:35 [info] 2002#2002: *690 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:35 [info] 2002#2002: *692 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:36 [info] 2002#2002: *693 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:36 [info] 2002#2002: *695 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:36 [info] 2002#2002: *696 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:36 [info] 2002#2002: *698 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:37 [info] 2002#2002: *700 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:37 [info] 2002#2002: *702 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:37 [info] 2002#2002: *703 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:37 [info] 2002#2002: *705 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:38 [info] 2002#2002: *706 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:38 [info] 2002#2002: *708 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:38 [notice] 1#1: signal 3 (SIGQUIT) received, shutting down
+2026/12/13 07:09:38 [notice] 2002#2002: gracefully shutting down
+2026/12/13 07:09:38 [notice] 2002#2002: exiting
+2026/12/13 07:09:38 [notice] 1#1: signal 17 (SIGCHLD) received from 2002
+2026/12/13 07:09:38 [notice] 1#1: worker process 2002 exited with code 0
+2026/12/13 07:09:38 [notice] 1#1: exit
+2026/12/13 07:09:44 [notice] 1#1: using the "epoll" event method
+2026/12/13 07:09:44 [notice] 1#1: nginx/1.30.9
+2026/12/13 07:09:44 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+2026/12/13 07:09:44 [notice] 1#1: OS: Linux 6.12.72-linuxkit
+2026/12/13 07:09:44 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+2026/12/13 07:09:44 [notice] 1#1: start worker processes
+2026/12/13 07:09:44 [notice] 1#1: start worker process 25
+2026/12/13 07:09:44 [info] 25#25: *2 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:45 [info] 25#25: *3 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:45 [info] 25#25: *5 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:45 [info] 25#25: *6 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:45 [info] 25#25: *8 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:46 [info] 25#25: *10 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:46 [info] 25#25: *12 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:46 [info] 25#25: *13 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:46 [info] 25#25: *15 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:47 [info] 25#25: *16 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:47 [info] 25#25: *18 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:47 [info] 25#25: *19 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:47 [info] 25#25: *21 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:48 [info] 25#25: *22 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:48 [info] 25#25: *25 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:48 [info] 25#25: *26 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:48 [info] 25#25: *28 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:49 [info] 25#25: *29 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:49 [info] 25#25: *31 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:49 [info] 25#25: *32 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:49 [info] 25#25: *34 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:50 [info] 25#25: *35 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:50 [info] 25#25: *38 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:50 [info] 25#25: *39 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:50 [info] 25#25: *41 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:51 [info] 25#25: *42 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:51 [info] 25#25: *44 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:51 [info] 25#25: *45 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:51 [info] 25#25: *47 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:52 [info] 25#25: *48 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:52 [info] 25#25: *51 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443
+2026/12/13 07:09:52 [info] 25#25: *52 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.12, server: 0.0.0.0:443
+2026/12/13 07:09:52 [info] 25#25: *54 SSL_do_handshake() failed (SSL: error:0A000418:SSL routines::tlsv1 alert unknown ca:SSL alert number 48) while SSL handshaking, client: 10.203.77.13, server: 0.0.0.0:443

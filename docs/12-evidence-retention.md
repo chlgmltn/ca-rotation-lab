@@ -34,6 +34,7 @@ Phase 1~2의 기존 규칙(`results/**/*.log` 제외)은 바꾸지 않고 그 �
 | 실행 | 상태 | 보존 이유 |
 |---|---|---|
 | `20261213T155721-framework-check` | ✅ PASS (상태 오염 후 실행) | 대표 성공 실행. access/error log 대조 결과의 근거 |
+| `20261213T160831-framework-check` | ✅ PASS (커밋 `9e121f6`, clean) | 커밋된 코드 기준 대표 성공 실행 (11 §7) |
 | `20261213T154824-framework-check` | ❌ FAIL | 첫 실패 실행. 결과 분류 점검 실패(`20`)와 서버 정지(P7) 구간을 서버 측 기록과 대조할 수 있는 근거 |
 | `20261213T155133-framework-check` | ⚠️ 수집 경계 결함 | 수집되지 않은 요청의 `alert unknown ca` 1건이 error log에만 남아 있다. 결함 발견의 직접 근거 |
 
