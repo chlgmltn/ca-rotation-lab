@@ -1,0 +1,20 @@
+# ---- Private keys: never commit, under any name ----
+*.key
+*.key.pem
+**/private/
+
+# ---- Generated lab PKI (rebuild with `make pki`) ----
+# Certificates are public, but they are regenerated per run and must not be
+# confused with anything real, so the whole generated tree is excluded.
+pki/old/
+pki/new/
+pki/bundles/
+
+# ---- Experiment output ----
+results/**/*.log
+
+# ---- OS / editor ----
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

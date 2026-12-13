@@ -1,0 +1,59 @@
+# OpenSSL configuration: INTERMEDIATE CA (shared by the OLD and NEW hierarchies)
+#
+# Generation-specific values are injected through environment variables set by
+# scripts/lib/common.sh (CA_DIR, CA_CN, CA_OU, LAB_ORG, LAB_COUNTRY, SERVER_SAN).
+# Used for:
+#   1. creating the Intermediate CSR   (openssl req -new)
+#   2. issuing the server certificate  (openssl ca ... -extensions server_cert)
+
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir               = $ENV::CA_DIR
+certs             = $dir/certs
+new_certs_dir     = $dir/newcerts
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+private_key       = $dir/private/ca.key.pem
+certificate       = $dir/certs/ca.cert.pem
+default_md        = sha256
+preserve          = no
+policy            = policy_server
+unique_subject    = no
+email_in_dn       = no
+# Never copy extensions (e.g. SAN) from a CSR; the CA sets them explicitly
+# from SERVER_SAN so a CSR cannot smuggle in extra names or CA:TRUE.
+copy_extensions   = none
+name_opt          = ca_default
+cert_opt          = ca_default
+
+[ policy_server ]
+countryName             = match
+organizationName        = match
+organizationalUnitName  = optional
+commonName              = supplied
+
+[ req ]
+default_md         = sha256
+distinguished_name = req_dn
+string_mask        = utf8only
+prompt             = no
+
+[ req_dn ]
+C  = $ENV::LAB_COUNTRY
+O  = $ENV::LAB_ORG
+OU = $ENV::CA_OU
+CN = $ENV::CA_CN
+
+# End-entity TLS server certificate
+#  - digitalSignature only: ECDSA keys sign the TLS handshake; keyEncipherment
+#    would only be needed for RSA key transport (not used in TLS 1.3).
+[ server_cert ]
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+subjectAltName         = $ENV::SERVER_SAN

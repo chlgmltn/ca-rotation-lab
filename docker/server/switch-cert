@@ -1,0 +1,32 @@
+#!/bin/sh
+# Switch the served certificate without recreating the container.
+#   switch-cert old|new   point the active profile at old/new, test, reload
+#   switch-cert status    print the active profile
+#
+# If `nginx -t` rejects the new profile, the previous one is restored and
+# nginx keeps serving it untouched.
+set -eu
+
+ACTIVE=/etc/nginx/active/cert.conf
+
+current() { basename "$(readlink "$ACTIVE")" .conf; }
+
+case "${1:-}" in
+  status) current; exit 0 ;;
+  old|new) mode="$1" ;;
+  *) echo "usage: switch-cert old|new|status" >&2; exit 2 ;;
+esac
+
+prev="$(readlink "$ACTIVE")"
+ln -sfn "/etc/nginx/cert-profiles/$mode.conf" "$ACTIVE"
+
+if ! nginx -t -q; then
+  ln -sfn "$prev" "$ACTIVE"
+  echo "switch-cert: config test failed, kept $(current)" >&2
+  exit 1
+fi
+
+# Graceful reload: new workers load the new certificate, old workers finish
+# in-flight connections. Takes effect for handshakes started after reload.
+nginx -s reload
+echo "switch-cert: $(basename "$prev" .conf) -> $mode (reload signalled)"

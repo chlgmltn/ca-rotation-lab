@@ -1,0 +1,86 @@
+# ca-rotation-lab Phase 2: local HTTPS test environment (TEST ONLY)
+#
+#   server     nginx serving the OLD or NEW Phase 1 server certificate
+#   client-a/b/c  independent TLS clients, each with its own trust store
+#
+# Clients sit only on `labnet`, an internal network with no route outside
+# Docker. The server is additionally on `edge` solely so that its port can be
+# published to the host's loopback (127.0.0.1:8443) for openssl s_client.
+#
+# Prerequisite: `make pki` (Phase 1). Usage: `make up`, `make baseline`, `make down`.
+
+name: ca-rotation-lab
+
+x-client: &client
+  build:
+    context: ./docker/client
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [labnet]
+  depends_on:
+    server:
+      condition: service_healthy
+  volumes:
+    # Read-only catalogue of the three Phase 1 trust bundles (Roots only).
+    - ./pki/bundles:/lab/bundles:ro
+  tmpfs:
+    # This client's private, active trust store (see trust-set).
+    - /lab/trust:uid=10001,gid=10001,mode=0755
+    - /tmp:uid=10001,gid=10001
+
+services:
+  server:
+    image: nginx:1.30-alpine
+    environment:
+      SERVER_CERT: ${SERVER_CERT:-old}
+    volumes:
+      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./config/nginx/cert-profiles:/etc/nginx/cert-profiles:ro
+      - ./docker/server/40-select-cert.sh:/docker-entrypoint.d/40-select-cert.sh:ro
+      - ./docker/server/switch-cert:/usr/local/bin/switch-cert:ro
+      # Only the server's own chain and key, file by file. CA private keys
+      # (pki/*/root, pki/*/intermediate) are never mounted anywhere.
+      - ./pki/old/server/server.fullchain.pem:/etc/nginx/tls/old/fullchain.pem:ro
+      - ./pki/old/server/private/server.key.pem:/etc/nginx/tls/old/privkey.pem:ro
+      - ./pki/new/server/server.fullchain.pem:/etc/nginx/tls/new/fullchain.pem:ro
+      - ./pki/new/server/private/server.key.pem:/etc/nginx/tls/new/privkey.pem:ro
+    networks:
+      labnet:
+        # mismatch.rotation.test: negative hostname-verification test only
+        aliases: [service.rotation.test, mismatch.rotation.test]
+      edge: {}
+    ports:
+      - "127.0.0.1:8443:443"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  client-a:
+    <<: *client
+    hostname: client-a
+    environment:
+      CLIENT_NAME: client-a
+      TRUST_MODE: ${CLIENT_A_TRUST:-old}
+
+  client-b:
+    <<: *client
+    hostname: client-b
+    environment:
+      CLIENT_NAME: client-b
+      TRUST_MODE: ${CLIENT_B_TRUST:-dual}
+
+  client-c:
+    <<: *client
+    hostname: client-c
+    environment:
+      CLIENT_NAME: client-c
+      TRUST_MODE: ${CLIENT_C_TRUST:-new}
+
+networks:
+  labnet:
+    internal: true
+  edge: {}

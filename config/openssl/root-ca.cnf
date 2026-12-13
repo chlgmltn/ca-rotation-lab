@@ -1,0 +1,73 @@
+# OpenSSL configuration: ROOT CA (shared by the OLD and NEW hierarchies)
+#
+# Generation-specific values are injected through environment variables set by
+# scripts/lib/common.sh (CA_DIR, CA_CN, CA_OU, LAB_ORG, LAB_COUNTRY, LAB_DOMAIN).
+# Used for:
+#   1. self-signing the Root certificate   (openssl req -x509 ... -extensions v3_root_ca)
+#   2. issuing the Intermediate certificate (openssl ca ... -extensions v3_intermediate_ca)
+
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir               = $ENV::CA_DIR
+certs             = $dir/certs
+new_certs_dir     = $dir/newcerts
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+private_key       = $dir/private/ca.key.pem
+certificate       = $dir/certs/ca.cert.pem
+default_md        = sha384
+preserve          = no
+policy            = policy_strict
+unique_subject    = no
+email_in_dn       = no
+# Never copy extensions from a CSR: the CA decides every extension itself.
+copy_extensions   = none
+name_opt          = ca_default
+cert_opt          = ca_default
+
+# The Root only signs Intermediates of the same organization.
+[ policy_strict ]
+countryName             = match
+organizationName        = match
+organizationalUnitName  = optional
+commonName              = supplied
+
+[ req ]
+default_md         = sha384
+distinguished_name = req_dn
+string_mask        = utf8only
+prompt             = no
+
+[ req_dn ]
+C  = $ENV::LAB_COUNTRY
+O  = $ENV::LAB_ORG
+OU = $ENV::CA_OU
+CN = $ENV::CA_CN
+
+# Root CA certificate (self-signed trust anchor)
+[ v3_root_ca ]
+basicConstraints       = critical, CA:TRUE
+keyUsage               = critical, keyCertSign, cRLSign
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+
+# Intermediate CA certificate issued by the Root
+#  - pathlen:0        : may issue end-entity certificates only, no further CAs
+#  - extendedKeyUsage : restricts what the Intermediate's subtree may be used for
+#  - nameConstraints  : even if this PKI were trusted by mistake, it cannot
+#                       vouch for any real-world domain
+[ v3_intermediate_ca ]
+basicConstraints       = critical, CA:TRUE, pathlen:0
+keyUsage               = critical, keyCertSign, cRLSign
+extendedKeyUsage       = serverAuth, clientAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+nameConstraints        = critical, @lab_name_constraints
+
+[ lab_name_constraints ]
+permitted;DNS.0 = $ENV::LAB_DOMAIN
+permitted;DNS.1 = localhost
+permitted;IP.0  = 127.0.0.0/255.0.0.0

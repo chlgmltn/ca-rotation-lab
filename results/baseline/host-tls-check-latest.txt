@@ -1,0 +1,50 @@
+host check: trust=old target=127.0.0.1:8443 sni=service.rotation.test
+depth=2 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Root CA G1
+depth=1 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+depth=0 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1) server, CN=service.rotation.test
+ 0 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1) server, CN=service.rotation.test
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 13 05:43:13 2026 GMT; NotAfter: Jan 14 05:43:13 2028 GMT
+ 1 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Root CA G1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Dec 13 05:43:13 2026 GMT; NotAfter: Dec 12 05:43:13 2029 GMT
+Verification: OK
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+openssl_exit=0
+
+host check: trust=dual target=127.0.0.1:8443 sni=service.rotation.test
+depth=2 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Root CA G1
+depth=1 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+depth=0 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1) server, CN=service.rotation.test
+ 0 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1) server, CN=service.rotation.test
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 13 05:43:13 2026 GMT; NotAfter: Jan 14 05:43:13 2028 GMT
+ 1 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Root CA G1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Dec 13 05:43:13 2026 GMT; NotAfter: Dec 12 05:43:13 2029 GMT
+Verification: OK
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+openssl_exit=0
+
+host check: trust=new target=127.0.0.1:8443 sni=service.rotation.test
+depth=1 C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+verify error:num=20:unable to get local issuer certificate
+ 0 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1) server, CN=service.rotation.test
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 13 05:43:13 2026 GMT; NotAfter: Jan 14 05:43:13 2028 GMT
+ 1 s:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Intermediate CA G1
+   i:C=KR, O=ca-rotation-lab TEST PKI - NOT FOR PRODUCTION, OU=OLD hierarchy (G1), CN=CA Rotation Lab OLD Root CA G1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Dec 13 05:43:13 2026 GMT; NotAfter: Dec 12 05:43:13 2029 GMT
+Verification error: unable to get local issuer certificate
+Protocol: TLSv1.3
+Verify return code: 20 (unable to get local issuer certificate)
+openssl_exit=1
+

@@ -1,0 +1,63 @@
+# Phase 2 safety checks (2026-12-13 14:56:05 KST)
+
+## 1. Clients have no route outside Docker (labnet is internal)
+  PASS no outbound TCP / no external DNS from client-a
+       | ('1.1.1.1', 443) blocked: OSError [Errno 101] Network unreachable
+       | ('example.com', 443) blocked: gaierror [Errno -3] Try again
+
+## 2. Tools refuse non-lab hosts
+  PASS tls-probe refuses www.example.com
+       | {"ok": false, "error_type": "usage", "error": "refusing non-lab host 'www.example.com'"}
+  PASS tls-check refuses www.example.com
+       | tls-check: refusing non-lab host 'www.example.com'
+
+## 3. Hostname verification (trusted chain, name not in SAN)
+  PASS tls-probe: mismatch.rotation.test fails with 62
+       | {"ts": "2026-12-13T05:56:11.023+00:00", "client": "client-b", "trust_mode": "dual", "target": "mismatch.rotation.test:443", "ok": false, "verify": {"verify_mode": "CERT_REQUIRED", "check_hostname": true, "x509_strict": true, "cafile": "/lab/trust/ca-bundle.pem"}, "error_type": "cert_verify", "verify_code": 62, "verify_message": "Hostname mismatch, certificate is not valid for 'mismatch.rotation.test'.", "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'mismatch.rotation.test'. (_ssl.c:1035)", "elapsed_ms": 6.51}
+  PASS openssl: mismatch.rotation.test fails with 62
+       | verify error:num=62:hostname mismatch
+       | Verify return code: 62 (hostname mismatch)
+  PASS python: mismatch.rotation.test fails with 62
+       | 62 Hostname mismatch, certificate is not valid for 'mismatch.rotation.test'.
+
+## 4. Unknown SNI is refused by the server (ssl_reject_handshake)
+  PASS SNI nope.rotation.test -> handshake alert
+       | 28ED6A9BFFFF0000:error:0A000458:SSL routines:ssl3_read_bytes:tlsv1 unrecognized name:ssl/record/rec_layer_s3.c:918:SSL alert number 112
+
+## 5. System trust store is untouched and does not contain lab Roots
+  PASS client runs as unprivileged uid 10001
+       | uid=10001(lab) gid=10001(lab) groups=10001(lab)
+  PASS system store is read-only for the client
+       | touch: /etc/ssl/certs/x: Read-only file system
+  PASS no 'CA Rotation Lab' Root in /etc/ssl/certs/ca-certificates.crt
+       | lab_roots_in_system_store=0
+  PASS no SSL_CERT_FILE / SSL_CERT_DIR override
+       | none
+  PASS system store alone rejects the lab server (20)
+       | 20 unable to get local issuer certificate
+
+## 6. Trust stores are per client
+  PASS after client-a -> new, client-a reports new
+       | client=client-a trust_mode=new
+  PASS client-b is unaffected
+       | client=client-b trust_mode=dual
+  PASS client-a restored to old
+       | client=client-a trust_mode=old
+
+## 7. No CA private key inside any container
+  PASS server holds only its own two server keys
+       | /etc/nginx/tls/new/privkey.pem
+       | /etc/nginx/tls/old/privkey.pem
+  PASS client-a has no private key files
+       | private_key_files=0
+  PASS client-b has no private key files
+       | private_key_files=0
+  PASS client-c has no private key files
+       | private_key_files=0
+
+## 8. Published port is loopback-only
+  PASS server port bound to 127.0.0.1 only
+       | 127.0.0.1:8443->443/tcp
+
+## Summary
+failures: 0
